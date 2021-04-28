@@ -1,17 +1,26 @@
-# Modders!
+# Installation
 
-What you can do 
-* Load up a mesh. Can be skinned. Animations and collisions and extra data won't be imported, but won't prevent the import either. Each import goes into its own collection.
-* Shaders and textures aren't imported or exported. Set them up in blender if you need to.
-* Modify in Blender. Weight painting from a mesh that's skinned for your game works as expected.
-* I encourage you to work with quads and don't separate the mesh along UV seams (join it if you imported from a nif). The exporter will make tris and split seams as needed.
+* If you just want to run the addon, click on io_scene_nifly.zip on the main page. (I haven't made a real release yet.) Click the "download" link on the next page. Install like any other Blender addon.
 
-Export to your game. 
+# Importing models
 
-* Skyrim, Skyrim SE, and FO4 supported right away. Any game supported by BS/OS can be supported in theory, but I need people to tell me they care and volunteer to test.
-* All selected objects will be exported to the same file.
-* Skinned meshes have to be parented to an armature with bones for the target game. Make sure you export to the right game, the system won't stop you from choosing one that doesn't make sense.
-* If you have shape keys with names that start with an underscore, you'll get multiple files--one for each such shape key, named appropriately. Makes it easy to use shape keys for male and female variants, or _0 and _1 weights in Skyrim.
-* Copy your shader over from another nif, and edit to your needs.
+* Use the "Nif file with Nifly" option on the import menu. 
+* Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes.
+* Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
 
-_Note that error reporting kinda sucks_ and by kinda I mean a lot. Keep an eye on the system console window, especially if things aren't going right.
+# Working in Blender
+
+* Models come in with whatever part of the skeleton is included in the nif, parented to that skeleton. The whole nif is loaded in its own collection.
+* Bones are renamed to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
+* To change a model to another game, clear the parent, clear the vertex groups, re-parent to the target game's armature, and weight paint. All like normal.
+* Shape keys work like normal except if a key starts with an underscore, it will get exported as a separate file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
+* It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
+
+# Exporting
+
+* Remember to select your target game! There won't be a warning if you forget.
+* All selected objects will be exported to the same file. (Or to multiple files if you have shape keys with underscores. All the objectshave to have the same shape keys in that case.)
+* Your exported file will have a dummy shader. Copy one over from a working nif and modify.
+* Any special nodes will have been lost. Copy them from another nif too.
+
+**_Note that error reporting kinda sucks_** and by kinda I mean a lot. Keep an eye on the system console window, especially if things aren't going right.
