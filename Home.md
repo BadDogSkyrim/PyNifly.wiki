@@ -8,6 +8,12 @@
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes.
 * Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
 
+### Positioning:
+
+Body part meshes are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
+
+These parts will be positioned at the origin in Blender but the object will be given an offset to put them where you expect. You can see this in the Object Properties panel. The vertices are actually down around the origin, which you can see by looking at the vertex data, local view. Work with them this way and when you export, they'll be skinned and positioned correctly for the game.
+
 # Working in Blender
 
 * Models come in with whatever part of the skeleton is included in the nif, parented to that skeleton. The whole nif is loaded in its own collection.
