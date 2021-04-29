@@ -1,6 +1,6 @@
 # Installation
 
-* If you just want to run the addon, click on io_scene_nifly.zip on the main page. (I haven't made a real release yet.) Click the "download" link on the next page. Install like any other Blender addon.
+The latest version of the addon is available under "releases". Download and install like any other Blender addon.
 
 # Importing models
 
@@ -8,7 +8,7 @@
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes.
 * Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
 
-### Positioning:
+### A note on positioning
 
 Body part meshes are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
 
