@@ -2,6 +2,10 @@
 
 The latest version of the addon is available under "releases". Download and install like any other Blender addon.
 
+## Upgrading
+
+Shut down Blender completely. Then launch a new window and install the new version like normal. No need to uninstall the old version. Do _not_ import or export anything before upgrading. (If you do that, it attaches to the DLL and there's no way to detach it again. You wanted to know that.)
+
 # Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
