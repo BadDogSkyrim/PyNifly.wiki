@@ -16,11 +16,12 @@ These parts will be positioned at the origin in Blender but the object will be g
 
 # Working in Blender
 
-* Models come in with whatever part of the skeleton is included in the nif, parented to that skeleton. The whole nif is loaded in its own collection.
+* Models come parented to whatever part of the skeleton is included in the nif, plus bones all the way up to the root. The whole nif is loaded in its own collection. You can hide the armature but don't delete it because you'll need it for export.
 * Bones are renamed to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
-* To change a model to another game, clear the parent, clear the vertex groups, re-parent to the target game's armature, and weight paint. All like normal.
+* To change a model to another game, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, and weight paint. All like normal.
 * Shape keys work like normal except if a key starts with an underscore, it will get exported as a separate file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
 * It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
+* Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per verted to 4.
 
 # Exporting
 
