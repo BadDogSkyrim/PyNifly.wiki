@@ -12,16 +12,16 @@ Shut down Blender completely. Then launch a new window and install the new versi
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes.
 * Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
 
-## Importing tris
-
-* Use the "Tri file with Nifly" option
-* If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
-
 ### A note on positioning
 
 Body part meshes are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
 
 These parts will be positioned at the origin in Blender but the object will be given an offset to put them where you expect. You can see this in the Object Properties panel. The vertices are actually down around the origin, which you can see by looking at the vertex data, local view. Work with them this way and when you export, they'll be skinned and positioned correctly for the game.
+
+## Importing tris
+
+* Use the "Tri file with Nifly" option
+* If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
 
 # Working in Blender
 
