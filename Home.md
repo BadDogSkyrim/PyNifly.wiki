@@ -12,6 +12,11 @@ Shut down Blender completely. Then launch a new window and install the new versi
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes.
 * Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
 
+## Importing tris
+
+* Use the "Tri file with Nifly" option
+* If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
+
 ### A note on positioning
 
 Body part meshes are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
@@ -23,9 +28,20 @@ These parts will be positioned at the origin in Blender but the object will be g
 * Models come parented to whatever part of the skeleton is included in the nif, plus bones all the way up to the root. The whole nif is loaded in its own collection. You can hide the armature but don't delete it because you'll need it for export.
 * Bones are renamed to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
 * To change a model to another game, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, and weight paint. All like normal.
-* Shape keys work like normal except if a key starts with an underscore, it will get exported as a separate file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
 * It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
 * Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per verted to 4.
+
+## Shape keys
+
+Shape key names tell the exporter what to do with them:
+* If a key starts with an underscore, it will get exported as a separate nif file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
+* Keys that match known expression morphs for the game you're exporting to will be exported to a tri file named after your nif file.
+* Keys that start with an asterisk '*' will be ignored.
+* Any other keys will be exported to a chargen file named "<your nif file>_chargen.tri".
+
+_Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together. Then when you export the head, you automatically get the tris that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
+
+Since the expressions are triggered by the game, it's reasonable to limit that tri to known shape key names. But some tools like RaceMenu will handle morphs that are not known to the game, so any unknown shape key is sent to the chargen file. 
 
 # Exporting
 
@@ -34,4 +50,6 @@ These parts will be positioned at the origin in Blender but the object will be g
 * Your exported file will have a dummy shader. Copy one over from a working nif and modify.
 * Any special nodes will have been lost. Copy them from another nif too.
 
-**_Note that error reporting kinda sucks_** and by kinda I mean a lot. Keep an eye on the system console window, especially if things aren't going right.
+# Errors
+
+You'll get a notification of problems when they occur, but the details will be in the console window. Open that up anytime you're not sure what's going on.
