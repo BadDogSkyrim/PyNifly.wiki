@@ -11,6 +11,9 @@ Shut down Blender completely. Then launch a new window and install the new versi
 * Use the "Nif file with Nifly" option on the import menu. 
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes.
 * Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
+* Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. Bones will be added as needed to connect new bones all the way up to the root.
+
+_Workflow_: If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a complete skeleton with all the meshes rigged to it, ready for modeling or posing.
 
 ### A note on positioning
 
@@ -29,7 +32,7 @@ These parts will be positioned at the origin in Blender but the object will be g
 * Bones are renamed to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
 * To change a model to another game, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, and weight paint. All like normal.
 * It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
-* Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per verted to 4.
+* Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
 
 ## Shape keys
 
@@ -39,9 +42,9 @@ Shape key names tell the exporter what to do with them:
 * Keys that start with an asterisk '*' will be ignored.
 * Any other keys will be exported to a chargen file named "<your nif file>_chargen.tri".
 
-_Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together. Then when you export the head, you automatically get the tris that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
+_Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together so you can fix them all up at once. Then export the head, and you'll automatically get the tri files that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
 
-Since the expressions are triggered by the game, it's reasonable to limit that tri to known shape key names. But some tools like RaceMenu will handle morphs that are not known to the game, so any unknown shape key is sent to the chargen file. 
+Since the expressions are triggered by the game, it's reasonable to limit that tri to known shape key names. But some tools like RaceMenu will handle morphs that are not known to the game, so any unknown shape key is sent to the chargen file along with the known chargen morphs. If you have any special keys they'll get exported to. That won't harm anything, but if you don't like it, start the name with "*" to keep them from exporting.
 
 # Exporting
 
