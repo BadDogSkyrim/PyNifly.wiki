@@ -15,11 +15,15 @@ Shut down Blender completely. Then launch a new window and install the new versi
 
 _Workflow_: If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a complete skeleton with all the meshes rigged to it, ready for modeling or posing.
 
-### A note on positioning
+### A note on positioning, scale, and transforms
 
 Body part meshes are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
 
 These parts will be positioned at the origin in Blender but the object will be given an offset to put them where you expect. You can see this in the Object Properties panel. The vertices are actually down around the origin, which you can see by looking at the vertex data, local view. Work with them this way and when you export, they'll be skinned and positioned correctly for the game.
+
+This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
+
+Note that Nif files only support scale factors that are the same in every direction. If your model doesn't have uniform scale, the output will not be what you want. The exporter will give you a warning but continue the export, using the X scale for everything. To fix this, apply the transform in Blender before exporting.
 
 ## Importing tris
 
