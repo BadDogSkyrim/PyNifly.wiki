@@ -52,8 +52,8 @@ Since the expressions are triggered by the game, it's reasonable to limit that t
 
 # Exporting
 
-* Remember to select your target game! There won't be a warning if you forget.
-* All selected objects will be exported to the same file. (Or to multiple files if you have shape keys with underscores. All the objects have to have the same shape keys in that case.)
+* Remember to select your target game! The system will try to guess and give you a sensible default.
+* All selected objects will be exported to the same file. (Or they will all be exported to multiple files if you have shape keys with underscores. All the objects have to have the same shape keys in that case.)
 * Your exported file will have a dummy shader. Copy one over from a working nif and modify.
 * Any special nodes will have been lost. Copy them from another nif too.
 
