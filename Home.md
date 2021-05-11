@@ -6,6 +6,8 @@ The latest version of the addon is available under "releases". Download and inst
 
 Shut down Blender completely. Then launch a new window and install the new version like normal. No need to uninstall the old version. Do _not_ import or export anything before upgrading. (If you do that, it attaches to the DLL and there's no way to detach it again. You wanted to know that.)
 
+You may need to close Blender *again* and re-open before the new version takes. The system will now print the version number to the console on import/export so you can know what you actually got.
+
 # Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
@@ -29,6 +31,7 @@ Note that Nif files only support scale factors that are the same in every direct
 
 * Use the "Tri file with Nifly" option
 * If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
+* The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have an object selected to import these files, because they have no base mesh information.
 
 # Working in Blender
 
@@ -44,6 +47,7 @@ Shape key names tell the exporter what to do with them:
 * If a key starts with an underscore, it will get exported as a separate nif file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
 * Keys that match known expression morphs for the game you're exporting to will be exported to a tri file named after your nif file.
 * Keys that start with an asterisk '*' will be ignored.
+* Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension.
 * Any other keys will be exported to a chargen file named "<your nif file>_chargen.tri".
 
 _Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together so you can fix them all up at once. Then export the head, and you'll automatically get the tri files that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
