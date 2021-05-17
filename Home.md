@@ -15,8 +15,8 @@ You may need to close Blender *again* and re-open before the new version takes. 
 * FO4 facebone nifs have a bunch of special parts are are not handled correctly right now.
 * Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. Bones will be added as needed to connect new bones all the way up to the root.
-* Skyrim-style partitions will be represented as vertex groups and given names as you'd see with nifskope. 
-* FO4-style subsegments will be represented as vertex groups and given names as you'd see in OutfitStudio. Vertex groups will be created and given names, but they'll have no contents if they have subsegments. 
+* Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
+* FO4-style subsegments will be represented as vertex groups and given [names as you'd see in OutfitStudio](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Subsegments). Vertex groups will be created and given names, but they'll have no contents if they have subsegments. 
 
 _Workflow_: If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a complete skeleton with all the meshes rigged to it, ready for modeling or posing.
 
