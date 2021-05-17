@@ -11,7 +11,8 @@ You may need to close Blender *again* and re-open before the new version takes. 
 # Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
-* Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes.
+* Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes. 
+* FO4 facebone nifs have a bunch of special parts are are not handled correctly right now.
 * Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. Bones will be added as needed to connect new bones all the way up to the root.
 * Skyrim-style partitions will be represented as vertex groups and given names as you'd see with nifskope. 
