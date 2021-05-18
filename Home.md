@@ -55,13 +55,13 @@ Shape key names tell the exporter what to do with them:
 
 _Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together so you can fix them all up at once. Then export the head, and you'll automatically get the tri files that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
 
-Since the expressions are triggered by the game, it's reasonable to limit that tri to known shape key names. But some tools like RaceMenu will handle morphs that are not known to the game, so any unknown shape key is sent to the chargen file along with the known chargen morphs. If you have any special keys they'll get exported to. That won't harm anything, but if you don't like it, start the name with "*" to keep them from exporting.
+Since the expressions are triggered by the game, it's reasonable to limit that tri to known shape key names. But some tools like RaceMenu will handle morphs that are not known to the game, so any unknown shape key is sent to the chargen file along with the known chargen morphs. If you have any special keys they'll get exported too. That won't harm anything, but if you don't like it, start the name with "*" to keep them from exporting. If the whole scheme gets too cumbersome, duplicate the nif, get rid of the extra shape keys, and export just the ones you want. Rename the "chargen" file after export.
 
 ## Partitions and Segments
 
 If you need to create partitions or segments, create vertex groups named appropriately--either the "SBP" names or the FO4 subsegment names. Assign faces to the groups and they will be exported. Note every face should be assigned to some such group, if any are assigned. Note vertices at the boundary between partitions will belong to both. 
 
-FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. 
+FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. There's no simple way to define your own but does anyone understand them? If you want to, put the filepath in a "FO4_SEGMENT_FILE" property on the Blender object.
 
 # Exporting
 
