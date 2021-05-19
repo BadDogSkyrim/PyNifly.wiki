@@ -2,7 +2,9 @@ This page collects notes and discoveries about using Blender through the python 
 
 ## Custom normals and split normals
 
-There's one normal associated with each vertex, which appears to average the face normals. "Smooth shading" on the model ends up using this normal. These are calculated with mesh.calc_normals(). Blender does the calc when it needs to; you need to call it explicitly before depending on the normals. The calculation has to be done in object mode.
+There's one normal associated with each vertex, which appears to average the face normals. "Smooth shading" on the model ends up using this normal. These are calculated with mesh.calc_normals(). Blender does the calc when it needs to; you need to call it explicitly before depending on the normals. 
+
+The calculation has to be done in object mode. 
 
 Split normals are stored on the mesh loops, which means there's one for each face-on-vertex. A vertex at the corner of 3 faces will have 3 split normals if the edges are sharp. These have to be calculated before they will be correct, using mesh.calc_normals_split().
 
@@ -19,3 +21,6 @@ BMesh will do it, but it will create very odd split normals.
 
 There's an operator for it, _bpy.ops.mesh.quads_convert_to_tris()_. It will nuke the normals, so they have to be recalculated afterwards. It has to be run in edit mode. It runs on the current active object and the currently selected faces. Faces have to be selected in object mode.
 
+## bpy.ops.object.mode_set()
+
+* Requires an active object, or it fails its poll.
