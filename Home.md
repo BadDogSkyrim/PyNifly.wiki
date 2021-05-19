@@ -63,6 +63,14 @@ If you need to create partitions or segments, create vertex groups named appropr
 
 FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. There's no simple way to define your own but does anyone understand them? If you want to, put the filepath in a "FO4_SEGMENT_FILE" property on the Blender object.
 
+## Normals
+
+Ordinarily, the exporter will use the loop normals, which you can see by turning on the "split normals" option in "Viewport Overlays." If you export multiple files from a single mesh (_0 and _1 morphs, for example) the normals will be recalcuated for each morph so they're correct in the file.
+
+But if you have custom split normals--maybe to eliminate a seam where two shapes butt up against each other--the exporter will go with those and will not recalculate the normals for the different shape. This will mostly be right, except if the morph makes a very different shape and you have custom split normals. 
+
+If all this gets too complicated, just duplicate the shapes and export them independently.
+
 # Exporting
 
 * Remember to select your target game! The system will try to guess and give you a sensible default.
