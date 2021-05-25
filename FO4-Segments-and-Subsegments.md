@@ -43,105 +43,105 @@ There's also an external ssf file, which is pretty much a mystery. The filepath 
 
 ## Dismember Types
 
+* FO4 1
 * FO4 Human 2
 * FO4 Human 4
 * FO4 Human 5
 * FO4 Human 6
 * FO4 Head/Hair
 * FO4 Neck
-* FO4 R-Up Arm
-* FO4 R-Lo Arm
-* FO4 L-Up Arm
-* FO4 L-Lo Arm
-* FO4 R-Up Thi
-* FO4 R-Kne-Clf
-* FO4 R-Lo Ft-Ank
-* FO4 L-Up Leg
-* FO4 L-Kne-Clf
-* FO4 L-Lo Ft-Ank
-* FO4 Ghoul R-Up Arm
-* FO4 Ghoul R-Lo Arm
-* FO4 Ghoul R-Hand
-* FO4 Ghoul L-Up Arm
-* FO4 Ghoul L-Lo Arm
-* FO4 Ghoul L-Hand
+* FO4 Up Arm.R
+* FO4 Lo Arm.R
+* FO4 Up Arm.L
+* FO4 Lo Arm.L
+* FO4 Up Thi.R
+* FO4 Kne-Clf.R
+* FO4 Lo Ft-Ank.R
+* FO4 Up Leg.L
+* FO4 Kne-Clf.L
+* FO4 Lo Ft-Ank.L
+* FO4 Ghoul Up Arm.R
+* FO4 Ghoul Lo Arm.R
+* FO4 Ghoul Hand.R
+* FO4 Ghoul Up Arm.L
+* FO4 Ghoul Lo Arm.L
+* FO4 Ghoul Hand.L
 * FO4 Death Claw Neck
-* FO4 Death Claw R-Up-Arm
-* FO4 Death Claw R-Elbow-4Arm
-* FO4 Death Claw R-Hand
-* FO4 Death Claw L-Up-Arm
-* FO4 Death Claw L-Elbow-4Arm
-* FO4 Death Claw L-Hand
-* FO4 Death Claw R-Up Thi
-* FO4 Death Claw R-Lo Leg
-* FO4 Death Claw R-Lo Ft
-* FO4 Death Claw L-Lo Thi
-* FO4 Death Claw L-Lo Leg
-* FO4 Death Claw L-Lo Ft
-* FO4 Ghoul R-Up Thi
-* FO4 Ghoul R-Lo Leg
-* FO4 Ghoul R-Lo Ft
-* FO4 Ghoul L-Lo Thi
-* FO4 Ghoul L-Lo Leg
-* FO4 Ghoul L-Lo Ft
-* FO4 Mut Hound Fr-Lf Up Leg
-* FO4 Mut Hound Fr-Lf Lo Leg
-* FO4 Mut Hound Fr-Lf Foot
-* FO4 Mut Hound Bk-Lf Thigh
-* FO4 Mut Hound Bk-Lf Knee
-* FO4 Mut Hound Bk-Lf Ankle
-* FO4 Mut Hound Bk-Lf Foot
-* FO4 Mut Hound Bk-Ri Thigh
-* FO4 Mut Hound Bk-Ri Knee
-* FO4 Mut Hound Bk-Ri Ankle
-* FO4 Mut Hound Bk-Ri Foot
-* FO4 Mut Hound Fr-Ri Up Leg
-* FO4 Mut Hound Fr-Ri Lo Leg
-* FO4 Mut Hound Fr-Ri Foot
-* FO4 Mirelurk Fr-Ri-Up Arm
-* FO4 Mirelurk Fr-Ri-Lo Arm
-* FO4 Mirelurk R Claw
-* FO4 Mirelurk L Shoulder
-* FO4 Mirelurk L-Up Arm
-* FO4 Mirelurk L Elbow
-* FO4 Mirelurk L Claw
-* FO4 Mirelurk Fr-Ri Hip
-* FO4 Mirelurk Fr-Ri Thigh
-* FO4 Mirelurk Fr-Ri Calf
-* FO4 Mirelurk Fr-Ri Foot
-* FO4 Mirelurk Fr-Lf Hip-Thigh
-* FO4 Mirelurk Fr-Lf Kne-Clf
-* FO4 Mirelurk Fr-Lf Foot
-* FO4 Mirelurk Bk-Ri Hip-Thigh
-* FO4 Mirelurk Bk-Ri Kne-Clf
-* FO4 Mirelurk Bk-Ri Foot
-* FO4 Mirelurk Bk-Lf Hip-Thigh
-* FO4 Mirelurk Bk-Lf Kne-Clf
-* FO4 Mirelurk Bk-Lf Foot
-* FO4 Dog Fr-Lf Knee
-* FO4 Dog Fr-Lf Calf
-* FO4 Dog Fr-Lf Heel+Arch
-* FO4 Dog Fr-Lf Paw
-* FO4 Dog Bk-Lf Knee
-* FO4 Dog Bk-Lf Calf
-* FO4 Dog Bk-Lf Heel+Arch
-* FO4 Dog Bk-Lf Paw
-* FO4 Dog Bk-Ri Knee
-* FO4 Dog Bk-Ri Calf+Heel
-* FO4 Dog Bk-Ri Arch
-* FO4 Dog Bk-Ri Paw
-* FO4 Dog Fr-Ri Knee
-* FO4 Dog Fr-Ri Calf
-* FO4 Dog Fr-Ri Heel+Arch
-* FO4 Dog Fr-Ri Paw
-* FO4 Behemoth R-Arm+Elbow
-* FO4 Behemoth R-4 Arm
-* FO4 Behemoth R-Hand
-* FO4 Behemoth L-Arm+Elbow
-* FO4 Behemoth L-4 Arm
-* FO4 Behemoth L-Hand
-* FO4 Behemoth R-Calf
-* FO4 Behemoth R-Foot
-* FO4 Behemoth L-Calf
-* FO4 Behemoth Torso
-* FO4 Robot 3 | Torso
+* FO4 Death Claw Up-Arm.R
+* FO4 Death Claw Elbow-4Arm.R
+* FO4 Death Claw Hand.R
+* FO4 Death Claw Up-Arm.L
+* FO4 Death Claw Elbow-4Arm.L
+* FO4 Death Claw Hand.L
+* FO4 Death Claw p Thi.R
+* FO4 Death Claw Lo Leg.R
+* FO4 Death Claw Lo Ft.R
+* FO4 Death Claw Lo Thi.L
+* FO4 Death Claw Lo Leg.L
+* FO4 Death Claw Lo Ft.L
+* FO4 Ghoul Up Thi.R
+* FO4 Ghoul Lo Leg.R
+* FO4 Ghoul Lo Ft.R
+* FO4 Ghoul Lo Thi.L
+* FO4 Ghoul Lo Leg.L
+* FO4 Ghoul Lo Ft.L
+* FO4 Mut Hound Fr Up Leg.L
+* FO4 Mut Hound Fr Lo Leg.L
+* FO4 Mut Hound Fr Foot.L
+* FO4 Mut Hound Bk Thigh.L
+* FO4 Mut Hound Bk Knee.L
+* FO4 Mut Hound Bk Ankle.L
+* FO4 Mut Hound Bk Foot.L
+* FO4 Mut Hound Bk Thigh.R
+* FO4 Mut Hound Bk Knee.R
+* FO4 Mut Hound Bk Ankle.R
+* FO4 Mut Hound Bk Foot.R
+* FO4 Mut Hound Fr Up Leg.R
+* FO4 Mut Hound Fr Lo Leg.R
+* FO4 Mut Hound Fr Foot.R
+* FO4 Mirelurk Fr Up Arm.R
+* FO4 Mirelurk Fr Lo Arm.R
+* FO4 Mirelurk Claw.R
+* FO4 Mirelurk Shoulder.L
+* FO4 Mirelurk Up Arm.L
+* FO4 Mirelurk Elbow.L
+* FO4 Mirelurk Claw.L
+* FO4 Mirelurk Fr Hip.R
+* FO4 Mirelurk Fr Thigh.R
+* FO4 Mirelurk Calf.R
+* FO4 Mirelurk Foot.R
+* FO4 Mirelurk Hip-Thigh.L
+* FO4 Mirelurk Kne-Clf.L
+* FO4 Mirelurk Fr Foot.L
+* FO4 Mirelurk Bk Hip-Thigh.R
+* FO4 Mirelurk Bk Kne-Clf.R
+* FO4 Mirelurk Bk Foot.R
+* FO4 Mirelurk Bk Hip-Thigh.L
+* FO4 Mirelurk Bk Kne-Clf.L
+* FO4 Mirelurk Bk Foot.L
+* FO4 Dog Fr Knee.L
+* FO4 Dog Fr Calf.L
+* FO4 Dog Fr Heel+Arch.L
+* FO4 Dog Fr Paw.L
+* FO4 Dog Bk Knee.L
+* FO4 Dog Bk Calf.L
+* FO4 Dog Bk Heel+Arch.L
+* FO4 Dog Bk Paw.L
+* FO4 Dog Bk Knee.R
+* FO4 Dog Bk Calf+Heel.R
+* FO4 Dog Bk Arch.R
+* FO4 Dog Bk Paw.R
+* FO4 Dog Fr Knee.R
+* FO4 Dog Fr Calf.R
+* FO4 Dog Fr Heel+Arch.R
+* FO4 Dog Fr Paw.R
+* FO4 Behemoth Arm+Elbow.R
+* FO4 Behemoth 4 Arm.R
+* FO4 Behemoth Hand.R
+* FO4 Behemoth Arm+Elbow.L
+* FO4 Behemoth 4 Arm.L
+* FO4 Behemoth Hand.L
+* FO4 Behemoth Calf.R
+* FO4 Behemoth Foot.R
+* FO4 Behemoth Calf.L
+* FO4 Robot 3 Torso
