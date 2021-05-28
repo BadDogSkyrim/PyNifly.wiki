@@ -28,3 +28,9 @@ There's an operator for it, _bpy.ops.mesh.quads_convert_to_tris()_. It will nuke
 ## Shape Keys and Vertex Position
 
 How shape keys are reflected in the vertex position (Obj.data.vertices) is tricky. If an object has an active shape key (obj.active_shape_key_index != 0), there's no guarantee the vertex positions will be correct, for either the base shape or the active shape. The only way I've found to make them correct is by making the base shape active, going into edit mode and then back to object mode, which seems to force an internal reset. 
+
+## Vertex Colors
+
+Have to be in object mode to get vertex colors.
+
+
