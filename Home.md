@@ -28,8 +28,6 @@ These parts will be positioned at the origin in Blender but the object will be g
 
 This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
 
-Note that Nif files only support scale factors that are the same in every direction. If your model doesn't have uniform scale, the output will not be what you want. The exporter will give you a warning and continue the export by calculating the scaled vert positions and writing them out there. If this doesn't give good results, apply the transform in Blender before exporting.
-
 ## Importing tris
 
 * Use the "Tri file with Nifly" option
@@ -77,6 +75,8 @@ If all this gets too complicated, just duplicate the shapes and export them inde
 * All selected objects will be exported to the same file. (Or they will all be exported to multiple files if you have shape keys with underscores. All the objects have to have the same shape keys in that case.)
 * Your exported file will have a dummy shader. Copy one over from a working nif and modify.
 * Any special nodes will have been lost. Copy them from another nif too.
+
+Note that Nif files only support scale factors that are the same in every direction. If your model doesn't have uniform scale, the exporter will give you a warning and continue the export by calculating the scaled vert positions and writing them out at their new positions. If this doesn't give good results, apply the transform in Blender before exporting.
 
 # Errors
 
