@@ -63,9 +63,9 @@ FO4 segments depend on an external .ssf file. If you import a shape, edit it, an
 
 ## Normals
 
-Ordinarily, the exporter will use the loop normals, which you can see by turning on the "split normals" option in "Viewport Overlays." If you export multiple files from a single mesh (_0 and _1 morphs, for example) the normals will be recalcuated for each morph so they're correct in the file. The exporter will _not_ split a seam to accommodate normals or "sharp" edges. Either split it yourself or give it a small bevel.
+Blender's handling of normals is very wonky, and getting it to cough up the normals that appear in the Blender view is hard. So mostly the exporter uses the vertex normals, which you can turn on in "Viewport Overlays". If you export multiple nif files from a single mesh (_0 and _1 morphs, for example) the normals will be recalcuated for each morph so they're correct in the file. The exporter will _not_ split a seam to accommodate normals or "sharp" edges. Either split it yourself or give it a small bevel.
 
-But if you have custom split normals--maybe to eliminate a seam where two shapes butt up against each other--the exporter will go with those and will not recalculate the normals for the different shape. This will mostly be right, except if the morph makes a very different shape and you have custom split normals. 
+But if you have custom split normals--maybe to eliminate a seam where two shapes butt up against each other--the exporter will go with those. You'll get your custom normals in the exported nif (which means they need not be "normal" to the face). It also will not recalculate the normals for the different morphs. This will mostly be right, except if the morph makes a very different shape. 
 
 If all this gets too complicated, just duplicate the shapes and export them independently.
 
