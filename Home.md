@@ -28,7 +28,7 @@ These parts will be positioned at the origin in Blender but the object will be g
 
 This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
 
-Note that Nif files only support scale factors that are the same in every direction. If your model doesn't have uniform scale, the output will not be what you want. The exporter will give you a warning but continue the export, using the X scale for everything. To fix this, apply the transform in Blender before exporting.
+Note that Nif files only support scale factors that are the same in every direction. If your model doesn't have uniform scale, the output will not be what you want. The exporter will give you a warning and continue the export by calculating the scaled vert positions and writing them out there. If this doesn't give good results, apply the transform in Blender before exporting.
 
 ## Importing tris
 
