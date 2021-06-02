@@ -12,8 +12,8 @@ You may need to close Blender *again* and re-open before the new version takes. 
 
 * Use the "Nif file with Nifly" option on the import menu. 
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes. 
-* FO4 facebone nifs have a bunch of special parts are are not handled correctly right now.
-* Shaders are not imported; neither are other extras like extra data nodes. They will be ignored and the import will proceed.
+* FO4 facebone nifs have a bunch of special bones, but they import correctly. There's a bunch of special structure which does not export correctly, but the resulting faceBones nif does seem to work.
+* Shaders are not imported; neither are other extras like "extra data" nodes. They will be ignored and the import will proceed.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. Bones will be added as needed to connect new bones all the way up to the root.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names as you'd see in OutfitStudio](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Subsegments). Vertex groups will be created and given names, but they'll have no contents if they have subsegments. 
@@ -32,7 +32,7 @@ This positioning is done with the object transform in Blender, visible on the *O
 
 * Use the "Tri file with Nifly" option
 * If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
-* The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have an object selected to import these files, because they have no base mesh information. Also the shape names *must* match, because these files can have tris for more than one shape.
+* The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have an object selected to import these files, because they have no base mesh information. Also the shape names *must* match, because these files can have tris for more than one shape. If there's no matching shape you'll get a warning and the message will tell you what it's looking for.
 
 # Working in Blender
 
@@ -49,7 +49,8 @@ Shape key names tell the exporter what to do with them:
 * Keys that match known expression morphs for the game you're exporting to will be exported to a tri file named after your nif file.
 * Keys that start with an asterisk '*' will be ignored.
 * Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension.
-* Any other keys will be exported to a chargen file named "<your nif file>_chargen.tri".
+* When exporting to FO4, only shape keys with "Type##" in their name will be exported to the chargen file, where ## is a number. This is what the CK requires to use these morphs to change face shapes. 
+* If it's not FO4, any other keys will be exported to a chargen file named "<your nif file>_chargen.tri". 
 
 _Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together so you can fix them all up at once. Then export the head, and you'll automatically get the tri files that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
 
@@ -71,7 +72,7 @@ If all this gets too complicated, just duplicate the shapes and export them inde
 
 # Exporting
 
-* Remember to select your target game! The system will try to guess and give you a sensible default.
+* Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature.
 * All selected objects will be exported to the same file. (Or they will all be exported to multiple files if you have shape keys with underscores. All the objects have to have the same shape keys in that case.)
 * Your exported file will have a dummy shader. Copy one over from a working nif and modify.
 * Any special nodes will have been lost. Copy them from another nif too.
