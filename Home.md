@@ -72,8 +72,10 @@ If all this gets too complicated, just duplicate the shapes and export them inde
 
 # Exporting
 
+* A mesh object must be selected to be exported. If its parent is an armature, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file.
+** If all selected meshes share shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
+* FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename.
 * Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature.
-* All selected objects will be exported to the same file. (Or they will all be exported to multiple files if you have shape keys with underscores. All the objects have to have the same shape keys in that case.)
 * Your exported file will have a dummy shader. Copy one over from a working nif and modify.
 * Any special nodes will have been lost. Copy them from another nif too.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
