@@ -85,6 +85,8 @@ If all this gets too complicated, just duplicate the shapes and export them inde
 * _faceBones files can be exported with the main file in one step. Parent your mesh to the regular skeleton and weight it; parent it to the faceBones skeleton and do the faceBones weights. Select both skeletons and the mesh and export. You'll get both files, plus any tri files. 
 
 ### Bodyslide
+* A Bodyslide tri file will be exported with the mesh if it has shape keys starting with ">", which marks a Bodyslide morph. The ">" will be stripped from the export. 
+* Bodyslide tri files can contain tris for multiple shapes. If you have multiple meshes selected, they will all go into the nif and all into the tri.
 
 # Exporting
 
