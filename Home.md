@@ -82,6 +82,7 @@ If all this gets too complicated, just duplicate the shapes and export them inde
 
 ### Fallout 4
 * Tri expression and chargen files work like Skyrim, The system will check for FO4's expressions to put in the tri.
+* FO4 chargen morphs must end with "Type<#>", where <#> is a number, in order to be picked up by the CK. Name your shape keys accordingly. 
 * _faceBones files can be exported with the main file in one step. Parent your mesh to the regular skeleton and weight it; parent it to the faceBones skeleton and do the faceBones weights. Select both skeletons and the mesh and export. You'll get both files, plus any tri files. 
 
 ### Bodyslide
