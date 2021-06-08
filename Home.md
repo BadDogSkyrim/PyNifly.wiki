@@ -70,6 +70,22 @@ But if you have custom split normals--maybe to eliminate a seam where two shapes
 
 If all this gets too complicated, just duplicate the shapes and export them independently.
 
+## Game-specific summaries
+
+### Skyrim
+* _0 and _1 body/armor weights can be represented as shape keys with those names. Make each shape right and a single export will create both files. If your armor consists of several parts, make sure they all have both weights (even if the shape key doesn't do anything). Select all the parts and export.
+* Expression tris: The system knows what they are, so create shape keys named for each expression ("Aah", for example). A tri file will be exported for them.
+* Chargen tris: The system _doesn't_ know what they are, so any shape keys left over will be exported to a chargen tri. Shape keys starting with ">", "_", or "*" will not be exported to the chargen file.
+
+### Skyrim SE
+* If you have any tri shape keys, you'll get a nif set up to be a head part (with a BSDynamicTriShape).
+
+### Fallout 4
+* Tri expression and chargen files work like Skyrim, The system will check for FO4's expressions to put in the tri.
+* _faceBones files can be exported with the main file in one step. Parent your mesh to the regular skeleton and weight it; parent it to the faceBones skeleton and do the faceBones weights. Select both skeletons and the mesh and export. You'll get both files, plus any tri files. 
+
+### Bodyslide
+
 # Exporting
 
 * A mesh object must be selected to be exported. If its parent is an armature, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file.
