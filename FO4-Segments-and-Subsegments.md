@@ -6,7 +6,7 @@ To create a subsegment, create a vertex group and use one of the names below. Th
 
 Dismemberment should follow the patterns set up by the vanilla game--at least, that's what the exporter expects. You'll find the dismember names need to be repeated--e.g. the right arm gets 3 "R-Up Arm" subsegments and one "R-Lo Arm" segment. Blender will add a suffix to the name (.001, .002, etc.) to keep them unique and the exporter won't be confused. The exporter knows all the "arm" subsegments go under one segment and will put them there, creating it if necessary. Subsegments also have a "material" property, which is a CRC code of bone names. It's set automatically based on the dismember name.
 
-There's also an external ssf file, which is pretty much a mystery. The filepath will be stored in a "FO4_SEGMENT_FILE" Custom Property on the Blender mesh. You can set it yourself should you need to.
+There's also an external ssf file, which is pretty much a mystery. The filepath will be stored in a "FO4_SEGMENT_FILE" Custom Property on the Blender object. You can set it yourself should you need to.
 
 ## Body Part Slots
 
