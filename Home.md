@@ -8,7 +8,11 @@ Shut down Blender completely. Then launch a new window and install the new versi
 
 You may need to close Blender *again* and re-open before the new version takes. The system will now print the version number to the console on import/export so you can know what you actually got.
 
-# Importing models
+# Usage
+
+The design philosophy is that everything should just work, by default. A round trip (import nif -> export nif) should work and result in the same nif you started with. (We're not there yet, but that's where we're going.) So there aren't very many switches and options yet. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
+
+## Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes. 
@@ -28,13 +32,18 @@ These parts will be positioned at the origin in Blender but the object will be g
 
 This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
 
-## Importing tris
+### Importing tris
 
 * Use the "Tri file with Nifly" option
 * If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
 * The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have an object selected to import these files, because they have no base mesh information. Also the shape names *must* match, because these files can have tris for more than one shape. If there's no matching shape you'll get a warning and the message will tell you what it's looking for.
 
-# Working in Blender
+
+### Shaders
+
+Shader implementation is not complete. At this point, importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates corresponding blender shader nodes. Only diffuse, normal, specular, and subsurface textures are handled at this time. Shaders are not exported yet--this is just a convenience for getting your model into blender.
+
+## Working in Blender
 
 * Models come parented to whatever part of the skeleton is included in the nif, plus bones all the way up to the root. The whole nif is loaded in its own collection. You can hide the armature but don't delete it because you'll need it for export.
 * Bones are renamed to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
@@ -42,7 +51,7 @@ This positioning is done with the object transform in Blender, visible on the *O
 * It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
 * Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
 
-## Shape keys
+### Shape keys
 
 Shape key names tell the exporter what to do with them:
 * If a key starts with an underscore, it will get exported as a separate nif file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
@@ -56,13 +65,13 @@ _Workflow_ -- When working with heads, it's convenient to have all the expressio
 
 Since the expressions are triggered by the game, it's reasonable to limit that tri to known shape key names. But some tools like RaceMenu will handle morphs that are not known to the game, so any unknown shape key is sent to the chargen file along with the known chargen morphs. If you have any special keys they'll get exported too. That won't harm anything, but if you don't like it, start the name with "*" to keep them from exporting. If the whole scheme gets too cumbersome, duplicate the nif, get rid of the extra shape keys, and export just the ones you want. Rename the "chargen" file after export.
 
-## Partitions and Segments
+### Partitions and Segments
 
 If you need to create partitions or segments, create vertex groups named appropriately--either the "SBP" names or the FO4 subsegment names. Assign faces to the groups and they will be exported. Note every face should be assigned to some such group, if any are assigned. Note vertices at the boundary between partitions will belong to both. 
 
 FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. There's no simple way to define your own but does anyone understand them? If you want to, put the filepath in a "FO4_SEGMENT_FILE" property on the Blender object.
 
-## Normals
+### Normals
 
 Blender's handling of normals is very wonky, and getting it to cough up the normals that appear in the Blender view is hard. So mostly the exporter uses the vertex normals, which you can turn on in "Viewport Overlays". If you export multiple nif files from a single mesh (_0 and _1 morphs, for example) the normals will be recalcuated for each morph so they're correct in the file. The exporter will _not_ split a seam to accommodate normals or "sharp" edges. Either split it yourself or give it a small bevel.
 
@@ -89,7 +98,7 @@ If all this gets too complicated, just duplicate the shapes and export them inde
 * A Bodyslide tri file will be exported with the mesh if it has shape keys starting with ">", which marks a Bodyslide morph. The ">" will be stripped from the export. 
 * Bodyslide tri files can contain tris for multiple shapes. If you have multiple meshes selected, they will all go into the nif and all into the tri.
 
-# Exporting
+## Exporting
 
 * A mesh object must be selected to be exported. If its parent is an armature, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file.
 ** If all selected meshes share shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
