@@ -38,10 +38,9 @@ This positioning is done with the object transform in Blender, visible on the *O
 * If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
 * The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have an object selected to import these files, because they have no base mesh information. Also the shape names *must* match, because these files can have tris for more than one shape. If there's no matching shape you'll get a warning and the message will tell you what it's looking for.
 
-
 ### Shaders
 
-Shader implementation is not complete. At this point, importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates corresponding blender shader nodes. Only diffuse, normal, specular, and subsurface textures are handled at this time. Shaders are not exported yet--this is just a convenience for getting your model into blender.
+Importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates corresponding blender shader nodes. Only diffuse, normal, specular, and subsurface textures are handled at this time. On export, the Blender shader information is written to the nif as accurately as possible. [Details on how shaders are handled can be found here](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders).
 
 ## Working in Blender
 
