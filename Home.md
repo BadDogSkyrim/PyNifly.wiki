@@ -17,12 +17,12 @@ The design philosophy is that everything should just work, by default. A round t
 * Use the "Nif file with Nifly" option on the import menu. 
 * Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes. 
 * FO4 facebone nifs have a bunch of special bones, but they import correctly. There's a bunch of special structure which does not export correctly, but the resulting faceBones nif does seem to work.
-* Shaders are not imported; neither are other extras like "extra data" nodes. They will be ignored and the import will proceed.
+* Shaders shaders and extra data nodes are imported.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. Bones will be added as needed to connect new bones all the way up to the root.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names as you'd see in OutfitStudio](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Subsegments). Vertex groups will be created and given names, but they'll have no contents if they have subsegments. 
 
-_Workflow_: If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a complete skeleton with all the meshes rigged to it, ready for modeling or posing.
+_Workflow_: If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
 
 ### A note on positioning, scale, and transforms
 
@@ -41,6 +41,10 @@ This positioning is done with the object transform in Blender, visible on the *O
 ### Shaders
 
 Importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates corresponding blender shader nodes. Only diffuse, normal, specular, and subsurface textures are handled at this time. On export, the Blender shader information is written to the nif as accurately as possible. [Details on how shaders are handled can be found here](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders).
+
+### Extra Data
+
+StringExtraData and BehaviorGraphExtraData nodes are imported into Blender "empty" object. [More info here](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes).
 
 ## Working in Blender
 
