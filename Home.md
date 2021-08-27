@@ -116,3 +116,10 @@ Note that Nif files only support scale factors that are the same in every direct
 # Errors
 
 You'll get a notification of problems when they occur, but the details will be in the console window. Open that up anytime you're not sure what's going on.
+
+# Structure
+
+* nifly layer: Does the heavy lifting. It's the part of OS/BS that reads and writes nifs and was recently separated out into its own library. All credit goes to Ousnius and the BS team for this part. Any bugs are probably mine.
+* DLL layer: Wraps nifly plus some additional OS code into a DLL that can be called from any program.
+* PyNifly layer: Provides classes and additional code to give a python-friendly interface to the DLL. Allows reading and writing nifs from any python code.
+* Blender addon: Provides an export/import addon for Blender.
