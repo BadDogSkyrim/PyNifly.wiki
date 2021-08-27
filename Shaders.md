@@ -13,7 +13,7 @@ NOTE that the exporter will look at the Blender shader node tree and Blender att
 * **Tex_Clamp_Mode** -- Not used, not stored. Always 'WRAP_S WRAP_T' on export.
 * **Alpha** -- Used for the "Alpha" property of the Blender shader node and written on export. Not clear this is ever used.
 * **Refraction_Str** -- Stored in Blender properties and exported, not otherwise used.
-* **Glossiness** -- Used for the "Metallic" property of the Blender shader node, and exported.
+* **Glossiness** -- Used for the "Metallic" property of the Blender shader node, and exported. A scale factor is applied so the appearance in Blender more-or-less matches what you see in game.
 * **Specular Color** -- Stored in Blender properties and exported, not otherwise used.
 * **Specular Strength** -- Stored in Blender properties and exported, not otherwise used.
 * **Soft_Lighting**, aka "Lighting Effect 1" -- Stored in Blender properties and exported, not otherwise used.
@@ -27,6 +27,9 @@ NOTE that the exporter will look at the Blender shader node tree and Blender att
 * The diffuse texture provides the color in Blender. If there's an alpha property, it also supplies the alpha value, and the material is set up to show transparency.
 * The normal texture provides the normal map. A normal map node is created in the Blender shader. Tangent vs. model space normals are set by the shader_flags_1 bit, _not_ by the "_msn" or "_n" extension. 
 * If it's a tangent space normal for Skyrim, the alpha channel is used as the specular input to the Blender shader.
+* For model space normals, blue and green channels are swapped to conform with Blender's conventions.
 * For Skyrim, the SK texture is used for the subsurface input of the Blender shader.
 * For Skyrim, the specular texture is used for specular input if it's provided. (Even if there's a tangent space normal. It's not clear what the game does in this situation.)
 * For FO4, the specular texture provides both specular (red channel) and glossiness/metallic (green channel). The importer separates the channels and feeds the appropriate inputs to the Blender shader. On export, the specular input to the shader sets the specular texture slot in the nif.
+* If a texture file can't be found the shader nodes are still created in Blender to make it easier to set things up later.
+* On export, the texture file paths are truncated to the leading "textures" so they'll be relative to the game directory.
