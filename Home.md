@@ -84,6 +84,10 @@ But if you have custom split normals--maybe to eliminate a seam where two shapes
 
 If all this gets too complicated, just duplicate the shapes and export them independently.
 
+### Vertex Alphas
+
+Vertex colors painted in Blender are written to the nif as you'd expect, but Blender's handling of vertex alphas sucks. (They know, it just hasn't been prioritized yet.) So if you need to control vertex alpha values, create a color layer called "VERTEX_ALPHA" and color this layer in grayscale. This will be combined with your second color layer to get full RGBA colors. Same on input--you'll find alpha values there if there were any in the nif.
+ 
 ## Game-specific summaries
 
 ### Skyrim
