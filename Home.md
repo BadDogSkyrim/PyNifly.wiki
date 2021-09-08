@@ -28,11 +28,15 @@ _Workflow_: If you're working on several body parts, import them one after anoth
 
 ### A note on positioning, scale, and transforms
 
-Body part meshes are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
+**Body part meshes** are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
 
 These parts will be positioned at the origin in Blender but the object will be given an offset to put them where you expect. You can see this in the Object Properties panel. The vertices are actually down around the origin, which you can see by looking at the vertex data, local view. Work with them this way and when you export, they'll be skinned and positioned correctly for the game.
 
 This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
+
+**Some nifs have bones in odd positions**, e.g. the DIMONIZED UNP female body. If you parent them to an existing skeleton on import, the shape will be offset from where it should be. Best to import them on their own, reposition the skeleton to the normal position, then parent the shape to your skeleton.
+
+**Some non-human skeletons have human bones** at positions that don't match the human position, e.g. Skyrim's draugr and FO4's supermutants. Import these with the "Create Bones" option _off_. If you want a full skeleton, import the beast's skeleton first, select it, then import the nif.
 
 ### Importing tris
 
