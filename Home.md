@@ -66,7 +66,7 @@ Shape key names tell the exporter what to do with them:
 * If a key starts with an underscore, it will get exported as a separate nif file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
 * Keys that match known expression morphs for the game you're exporting to will be exported to a tri file named after your nif file.
 * Keys that start with an asterisk '*' will be ignored.
-* Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension.
+* Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension. 
 * When exporting to FO4, only shape keys with "Type##" in their name will be exported to the chargen file, where ## is a number. This is what the CK requires to use these morphs to change face shapes. 
 * If it's not FO4, any other keys will be exported to a chargen file named "<your nif file>_chargen.tri". 
 
@@ -110,6 +110,7 @@ Vertex colors painted in Blender are written to the nif as you'd expect, but Ble
 ### Bodyslide
 * A Bodyslide tri file will be exported with the mesh if it has shape keys starting with ">", which marks a Bodyslide morph. The ">" will be stripped from the export. 
 * Bodyslide tri files can contain tris for multiple shapes. If you have multiple meshes selected, they will all go into the nif and all into the tri.
+* The nif will be written with a BODYTRI NiStringExtraData node.
 
 ## Exporting
 
