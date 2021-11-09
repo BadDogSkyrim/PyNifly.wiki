@@ -76,7 +76,7 @@ Since the expressions are triggered by the game, it's reasonable to limit that t
 
 ### Partitions and Segments
 
-If you need to create partitions or segments, create vertex groups named appropriately--either the "SBP" names or the FO4 subsegment names. Assign faces to the groups and they will be exported. Note every face should be assigned to some such group, if any are assigned. Note vertices at the boundary between partitions will belong to both. 
+If you need to create partitions or segments, create vertex groups named appropriately--either the "SBP" names or the FO4 subsegment names. Assign faces to the groups and they will be exported. Note every face should be assigned to some such group, if any are assigned. Note vertices at the boundary between partitions will belong to both.  
 
 FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. There's no simple way to define your own but does anyone understand them? If you want to, put the filepath in a "FO4_SEGMENT_FILE" property on the Blender object.
 
@@ -121,6 +121,8 @@ Vertex colors painted in Blender are written to the nif as you'd expect, but Ble
 * Your exported file will have a dummy shader. Copy one over from a working nif and modify.
 * Any special nodes will have been lost. Copy them from another nif too.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
+* If a face is in multiple partitions/segments, on export its vertices will be added to a new group called "*MULTIPLE_PARTITIONS*". This can cause a CTD, so fix them. You may need to triangularize faces on the border between partitions, because the triangularization process can confuse the issue.
+* If a face is in no partitions/segments, on export its vertices will be added to a new group called "*NO_PARTITIONS*". 
 
 Note that Nif files only support scale factors that are the same in every direction. If your model doesn't have uniform scale, the exporter will give you a warning and continue the export by calculating the scaled vert positions and writing them out at their new positions. If this doesn't give good results, apply the transform in Blender before exporting.
 
