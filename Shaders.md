@@ -1,6 +1,8 @@
 PyNifly will import and export shaders. On import, we do our best to duplicate the shader attributes in Blender, setting up a material and node tree for the shape. On export, we analyze the node tree and export the equivalent to the nif. Any attributes that don't have a Blender equivalent are stored in custom properties on the material and written out on export.
 
-NOTE that the exporter will look at the Blender shader node tree and Blender attributes and set the values in the output nif accordingly. If you change the shader nodes or property values, the output will change (and it's probably not too hard to confuse the exporter completely). So be careful what you do. The properties are used as follows:
+NOTE that the exporter will look at the Blender shader node tree and Blender attributes and set the values in the output nif accordingly. If you change the shader nodes or property values, the output will change (and it's probably not too hard to confuse the exporter completely). So be careful what you do. If things aren't behaving as you expect, import a good nif and copy the shader structure the importer created.
+
+The properties are used as follows:
 
 # Shader Properties
 * **Shader Type** -- Read and written. Stored in a Blender property. Not used in Blender.
@@ -19,6 +21,7 @@ NOTE that the exporter will look at the Blender shader node tree and Blender att
 * **Soft_Lighting**, aka "Lighting Effect 1" -- Stored in Blender properties and exported, not otherwise used.
 * **Rim_Light_Power**, aka "Lighting Effect 2" -- Stored in Blender properties and exported, not otherwise used.
 * **Skin Tint Color** -- Stored in Blender properties and exported, not otherwise used. Note this does appear to be used in-game when the "Skin Tint" shader is used. (But not when the face tint shader is used, which limits its usefulness.) If you want to set the skin tint value, set the custom property directly.
+* **Shader node name** (FO4 only) -- In FO4, the shader node name is the path to the materials file to use. This is stored and can be set as Blender custom property `BSLSP_Shader_Name` on the Blender object's material.
 ## Alpha Property
 * **flags** -- Low bit ("Enable Blending" in nifskope) sets the Blender "Blend Mode" to "Alpha Clip" or "Alpha Blend" and on export is set to the Blender value.
 * **threshold** -- Sets the "clip threshold" in Blender and on export is set to the Blender value.
