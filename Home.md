@@ -121,8 +121,9 @@ Vertex colors painted in Blender are written to the nif as you'd expect, but Ble
 * Your exported file will have a dummy shader. Copy one over from a working nif and modify.
 * Any special nodes will have been lost. Copy them from another nif too.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
-* If a face is in multiple partitions/segments, on export its vertices will be added to a new group called "*MULTIPLE_PARTITIONS*". This can cause a CTD, so fix them. You may need to triangularize faces on the border between partitions, because the triangularization process can confuse the issue.
-* If a face is in no partitions/segments, on export its vertices will be added to a new group called "*NO_PARTITIONS*". 
+* If a face is in multiple partitions/segments, on export its vertices will be added to a new group called `"*MULTIPLE_PARTITIONS*"`. This can cause a CTD, so fix them. You may need to triangularize faces on the border between partitions, because the triangularization process can confuse the issue.
+* If a face is in no partitions/segments, on export its vertices will be added to a new group called `"*NO_PARTITIONS*"`.
+* If the shape is skinned but some vertices are unweighted, they will be added to a new group called `"*UNWEIGHTED_VERTICES*"`.
 
 Note that Nif files only support scale factors that are the same in every direction. If your model doesn't have uniform scale, the exporter will give you a warning and continue the export by calculating the scaled vert positions and writing them out at their new positions. If this doesn't give good results, apply the transform in Blender before exporting.
 
