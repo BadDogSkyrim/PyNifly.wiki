@@ -15,8 +15,8 @@ The design philosophy is that everything should just work, by default. A round t
 ## Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
-* Skyrim and FO4 nifs can be imported. Other formats are not yet tested. Give it a try, let us know how it goes. 
-* FO4 facebone nifs have a bunch of special bones, but they import correctly. There's a bunch of special structure which does not export correctly, but the resulting faceBones nif does seem to work.
+* Skyrim and FO4 nifs can be imported.  
+* FO4 facebone nifs import and export correctly.
 * Shaders and extra data nodes are imported.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. 
 * --> Bones will be added as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
@@ -25,6 +25,10 @@ The design philosophy is that everything should just work, by default. A round t
 * FO4-style subsegments will be represented as vertex groups and given [names as you'd see in OutfitStudio](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Subsegments). Vertex groups will be created and given names, but they'll have no contents if they have subsegments. 
 
 _Workflow_: If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
+
+If you're working with a head part, import the base mesh then import .tri and chargen .tri with the base mesh selected. All the tris will get loaded onto the one mesh.
+
+If you're working with a FO4 head, import the head and then import the _facebones head. Delete everything _except_ the skin_bone_ vertex groups, then copy weights from the facebone head to the regular using "Mix" (not "Replace"). You'll get one head with both normal and facebones weights that you can edit and then export in one step.
 
 ### A note on positioning, scale, and transforms
 
@@ -43,6 +47,7 @@ This positioning is done with the object transform in Blender, visible on the *O
 * Use the "Tri file with Nifly" option
 * If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
 * The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have an object selected to import these files, because they have no base mesh information. Also the shape names *must* match, because these files can have tris for more than one shape. If there's no matching shape you'll get a warning and the message will tell you what it's looking for.
+* Some older tris don't have correct UVs, which is fine because the games don't use the UV. They'll throw a warning but import correctly
 
 ### Shaders
 
@@ -50,23 +55,24 @@ Importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates correspon
 
 ### Extra Data
 
-StringExtraData and BehaviorGraphExtraData nodes are imported into Blender "empty" object. [More info here](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes).
+StringExtraData, BehaviorGraphExtraData, and BSClothExtraData nodes are imported into Blender "empty" object. [More info here](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes).
 
 ## Working in Blender
 
 * Models come parented to whatever part of the skeleton is included in the nif, plus bones all the way up to the root. The whole nif is loaded in its own collection. You can hide the armature but don't delete it because you'll need it for export.
 * Bones are renamed to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
-* To change a model to another game, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, and weight paint. All like normal.
+* To change a model to another game, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, weight paint, and add game-specific partitions as vertex groups.
 * It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
 * Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
+* The nif's normals are imported as custom normals so seams don't show. If you don't need them you can delete them in Object Data -> Geometry Data -> Custom Split Normals 
 
 ### Shape keys
 
 Shape key names tell the exporter what to do with them:
 * If a key starts with an underscore, it will get exported as a separate nif file. So if you have keys named '_0' and '_1', you'll get two files set up for the 0 and 1 weights of Skyrim. 
 * Keys that match known expression morphs for the game you're exporting to will be exported to a tri file named after your nif file.
-* Keys that start with an asterisk '*' will be ignored.
 * Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension. 
+* Keys that start with an asterisk '*' will be ignored.
 * When exporting to FO4, only shape keys with "Type##" in their name will be exported to the chargen file, where ## is a number. This is what the CK requires to use these morphs to change face shapes. 
 * If it's not FO4, any other keys will be exported to a chargen file named "<your nif file>_chargen.tri". 
 
@@ -78,7 +84,7 @@ Since the expressions are triggered by the game, it's reasonable to limit that t
 
 If you need to create partitions or segments, create vertex groups named appropriately--either the "SBP" names or the FO4 subsegment names. Assign faces to the groups and they will be exported. Note every face should be assigned to some such group, if any are assigned. Note vertices at the boundary between partitions will belong to both.  
 
-FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. There's no simple way to define your own but does anyone understand them? If you want to, put the filepath in a "FO4_SEGMENT_FILE" property on the Blender object.
+FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. If you need to use a different file, set the filepath in a "FO4_SEGMENT_FILE" property on the Blender object.
 
 ### Normals
 
@@ -98,14 +104,17 @@ Vertex colors painted in Blender are written to the nif as you'd expect, but Ble
 * _0 and _1 body/armor weights can be represented as shape keys with those names. Make each shape right and a single export will create both files. If your armor consists of several parts, make sure they all have both weights (even if the shape key doesn't do anything). Select all the parts and export.
 * Expression tris: The system knows what they are, so create shape keys named for each expression ("Aah", for example). A tri file will be exported for them.
 * Chargen tris: The system _doesn't_ know what they are, so any shape keys left over will be exported to a chargen tri. Shape keys starting with ">", "_", or "*" will not be exported to the chargen file.
+* BehaviorGraphExtraData nodes go with the nif, not any particular shape, so they have to be explicitly selected as part of the export.
 
 ### Skyrim SE
+All of LE plus
 * If you have any tri shape keys, you'll get a nif set up to be a head part (with a BSDynamicTriShape).
 
 ### Fallout 4
-* Tri expression and chargen files work like Skyrim, The system will check for FO4's expressions to put in the tri.
+* Tri expression files work like Skyrim, The system will check for FO4's expressions to put in the tri.
 * FO4 chargen morphs must end with "Type<#>", where <#> is a number, in order to be picked up by the CK. Name your shape keys accordingly. 
 * _faceBones files can be exported with the main file in one step. Parent your mesh to the regular skeleton and weight it; parent it to the faceBones skeleton and do the faceBones weights. Select both skeletons and the mesh and export. You'll get both files, plus any tri files. 
+* BSClothExtraData nodes go with the nif, not any particular shape, so they have to be explicitly selected as part of the export.
 
 ### Bodyslide
 * A Bodyslide tri file will be exported with the mesh if it has shape keys starting with ">", which marks a Bodyslide morph. The ">" will be stripped from the export. 
@@ -115,7 +124,7 @@ Vertex colors painted in Blender are written to the nif as you'd expect, but Ble
 ## Exporting
 
 * A mesh object must be selected to be exported. If its parent is an armature, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file.
-** If all selected meshes share shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
+* If any selected meshes have shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
 * FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename.
 * Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature.
 * If you import a nif, the shape will have a material and the shader will be set up to export correctly, so you'll have a working shader in the nif.
