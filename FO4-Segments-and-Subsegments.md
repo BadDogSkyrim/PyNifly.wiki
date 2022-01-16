@@ -40,6 +40,9 @@ There's also an external ssf file, which is pretty much a mystery. The filepath 
 * FO4 58 - Unnamed
 * FO4 59 - Shield
 * FO4 60 - Pipboy
+* FO4 61 - FX
+* FO4 100 - Head Meatcap
+* FO4 101 - Body Meatcap
 
 ## Dismember Types
 
