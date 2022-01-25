@@ -1,8 +1,10 @@
-PyNifly will import and export shaders. On import, we do our best to duplicate the shader attributes in Blender, setting up a material and node tree for the shape. On export, we analyze the node tree and export the equivalent to the nif. Any attributes that don't have a Blender equivalent are stored in custom properties on the material and written out on export.
+PyNifly will import and export shaders. On import, we do our best to duplicate the shader attributes in Blender, setting up a material and node tree for the shape. On export, we analyze the node tree and export the equivalent to the nif. Any attributes that don't have a Blender equivalent are stored in custom properties on the material and written out on export. You can edit them directly if you know what you're doing.
 
 NOTE that the exporter will look at the Blender shader node tree and Blender attributes and set the values in the output nif accordingly. If you change the shader nodes or property values, the output will change (and it's probably not too hard to confuse the exporter completely). So be careful what you do. If things aren't behaving as you expect, import a good nif and copy the shader structure the importer created.
 
-The properties are used as follows:
+BSLightingShaderProperty and BSEffectShaderProperty nodes are both supported. The first is general use; the second is used by FO4 for glass in eyeglasses and helmet visors.  
+
+For BSLightingShaderProperty nodes the properties are used as follows:
 
 # Shader Properties
 * **Shader Type** -- Read and written. Stored in a Blender property. Not used in Blender.
