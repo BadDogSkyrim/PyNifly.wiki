@@ -10,7 +10,7 @@ FO4 uses a method of segmenting nifs entirely different from Skyrim:
 
 * The first segment is always empty. 
 
-* Some nifs have additional empty segments before getting to the first with subsegments, or have empty segments between segments with subsegments. These are important, for reasons that aren’t clear. So make sure you create them Blender with names that will result in exporting in the right order.
+* Some nifs have additional empty segments before getting to the first with subsegments, or have empty segments between segments with subsegments. These are important, for reasons that aren’t clear. So make sure you create them in Blender with names that will result in exporting in the right order.
 Order matters for subsegments too. That order is always the same as the user index order.
 
 * Bone ID may be duplicated across different types of nif--e.g. Supermutant and Human arms use the same bone IDs, but their hands do not.
