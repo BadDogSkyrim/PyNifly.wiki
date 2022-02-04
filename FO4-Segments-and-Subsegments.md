@@ -38,7 +38,7 @@ On import, the system will do its best to give you reasonable vertex group names
 
 > "FO4 Seg 002 | 001 | Thigh.R" -- A dismember subsegment under segment "FO4 Seg 002", using the "Thigh.R" material.
 
-> "FO4 Seg 000 | Hair Top | Head" -- A body part subsegment for top hair. These are defined using the "Head" material.
+> "FO4 Seg 001 | Hair Top | Head" -- A body part subsegment for top hair. These are defined using the "Head" material.
 
 > "FO4 Seg 001 | Hair Top" -- A body part that doesn't use the material field.
 
