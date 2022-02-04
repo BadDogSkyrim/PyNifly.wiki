@@ -1,152 +1,177 @@
-FO4 uses a method of segmenting nifs entirely different from Skyrim. A nif is broken into segments, which don't have names or IDs, and subsegments, which do. Segments are used both like Skyrim bodyparts, to hide hair and such, and for dismemberment. 
+FO4 uses a method of segmenting nifs entirely different from Skyrim:
 
-To make a Skyrim segment, create a Blender vertex group called "FO4Segment #<n>" where n is a unique number. If a segment has subsegments, don't assign the segment any vertices--that will be covered in the subsegments.
+* There are segments and subsegments. Segments generally correspond to a body part, such as an entire arm. Subsegments break a body part into bits. Subsegments are grouped under a parent segment. If a segment has subsegments it does not have vertices associated with it--it's just there to group subsegments. Subsegments always have vertices associated with them. 
 
-To create a subsegment, create a vertex group and use one of the names below. The body parts are much like Skyrim--make sure they cover the mesh and don't overlap. The body part number is stored in the nif and referenced in the ESP, just like Skyrim.
+* Subsegments have a user index and a bone ID (also referred to as a "material" in OS/nifly, but it's called "Bone ID" in nifskope):
 
-Dismemberment should follow the patterns set up by the vanilla game--at least, that's what the exporter expects. You'll find the dismember names need to be repeated--e.g. the right arm gets 3 "R-Up Arm" subsegments and one "R-Lo Arm" segment. Blender will add a suffix to the name (.001, .002, etc.) to keep them unique and the exporter won't be confused. The exporter knows all the "arm" subsegments go under one segment and will put them there, creating it if necessary. Subsegments also have a "material" property, which is a CRC code of bone names. It's set automatically based on the dismember name.
+    * The index is a small integer. It is unique and increases monotonically across subsegments under a segment. For dismembering it's just an index, but it may also be used like a Skyrim body part: correlated with a flag set in an armor addon to decide whether to show that part, and so that different armor can knock out sections of another armor.
 
-There's also an external ssf file, which is pretty much a mystery. The filepath will be stored in a "FO4_SEGMENT_FILE" Custom Property on the Blender object. You can set it yourself should you need to.
+    * The Bone ID is a magic number that goes with the subsegment. It’s a hash of bone names. It may repeat across different subsegments under the same segment. -1 is used as a null value.
 
-## Body Part Slots
+* The first segment is always empty. 
 
-* FO4 30 - Hair Top
-* FO4 31 - Hair Long
-* FO4 32 - Head
-* FO4 33 - Body
-* FO4 35 - R Hand
-* FO4 36 - [U] Torso
-* FO4 37 - [U] L Arm
-* FO4 38 - [U] R Arm
-* FO4 39 - [U] L Leg
-* FO4 40 - [U] R Leg
-* FO4 41 - [A] Torso
-* FO4 42 - [A] L Arm
-* FO4 43 - [A] R Arm
-* FO4 44 - [A] L Leg
-* FO4 45 - [A] R Leg
-* FO4 46 - Headband
-* FO4 47 - Eyes
-* FO4 48 - Beard
-* FO4 49 - Mouth
-* FO4 50 - Neck
-* FO4 51 - Ring
-* FO4 52 - Scalp
-* FO4 53 - Decapitation
-* FO4 54 - Unnamed
-* FO4 55 - Unnamed
-* FO4 56 - Unnamed
-* FO4 57 - Unnamed
-* FO4 58 - Unnamed
-* FO4 59 - Shield
-* FO4 60 - Pipboy
-* FO4 61 - FX
-* FO4 100 - Head Meatcap
-* FO4 101 - Body Meatcap
+* Some nifs have additional empty segments before getting to the first with subsegments, or have empty segments between segments with subsegments. These are important, for reasons that aren’t clear. So make sure you create them Blender with names that will result in exporting in the right order.
+Order matters for subsegments too. That order is always the same as the user index order.
 
-## Dismember Types
+* Bone ID may be duplicated across different types of nif--e.g. Supermutant and Human arms use the same bone IDs, but their hands do not.
 
-* FO4 1
-* FO4 Human 2
-* FO4 Human 4
-* FO4 Human 5
-* FO4 Human 6
-* FO4 Head/Hair
-* FO4 Neck
-* FO4 Up Arm.R
-* FO4 Lo Arm.R
-* FO4 Up Arm.L
-* FO4 Lo Arm.L
-* FO4 Up Thi.R
-* FO4 Kne-Clf.R
-* FO4 Lo Ft-Ank.R
-* FO4 Up Leg.L
-* FO4 Kne-Clf.L
-* FO4 Lo Ft-Ank.L
-* FO4 Ghoul Up Arm.R
-* FO4 Ghoul Lo Arm.R
-* FO4 Ghoul Hand.R
-* FO4 Ghoul Up Arm.L
-* FO4 Ghoul Lo Arm.L
-* FO4 Ghoul Hand.L
-* FO4 Death Claw Neck
-* FO4 Death Claw Up-Arm.R
-* FO4 Death Claw Elbow-4Arm.R
-* FO4 Death Claw Hand.R
-* FO4 Death Claw Up-Arm.L
-* FO4 Death Claw Elbow-4Arm.L
-* FO4 Death Claw Hand.L
-* FO4 Death Claw p Thi.R
-* FO4 Death Claw Lo Leg.R
-* FO4 Death Claw Lo Ft.R
-* FO4 Death Claw Lo Thi.L
-* FO4 Death Claw Lo Leg.L
-* FO4 Death Claw Lo Ft.L
-* FO4 Ghoul Up Thi.R
-* FO4 Ghoul Lo Leg.R
-* FO4 Ghoul Lo Ft.R
-* FO4 Ghoul Lo Thi.L
-* FO4 Ghoul Lo Leg.L
-* FO4 Ghoul Lo Ft.L
-* FO4 Mut Hound Fr Up Leg.L
-* FO4 Mut Hound Fr Lo Leg.L
-* FO4 Mut Hound Fr Foot.L
-* FO4 Mut Hound Bk Thigh.L
-* FO4 Mut Hound Bk Knee.L
-* FO4 Mut Hound Bk Ankle.L
-* FO4 Mut Hound Bk Foot.L
-* FO4 Mut Hound Bk Thigh.R
-* FO4 Mut Hound Bk Knee.R
-* FO4 Mut Hound Bk Ankle.R
-* FO4 Mut Hound Bk Foot.R
-* FO4 Mut Hound Fr Up Leg.R
-* FO4 Mut Hound Fr Lo Leg.R
-* FO4 Mut Hound Fr Foot.R
-* FO4 Mirelurk Fr Up Arm.R
-* FO4 Mirelurk Fr Lo Arm.R
-* FO4 Mirelurk Claw.R
-* FO4 Mirelurk Shoulder.L
-* FO4 Mirelurk Up Arm.L
-* FO4 Mirelurk Elbow.L
-* FO4 Mirelurk Claw.L
-* FO4 Mirelurk Fr Hip.R
-* FO4 Mirelurk Fr Thigh.R
-* FO4 Mirelurk Calf.R
-* FO4 Mirelurk Foot.R
-* FO4 Mirelurk Hip-Thigh.L
-* FO4 Mirelurk Kne-Clf.L
-* FO4 Mirelurk Fr Foot.L
-* FO4 Mirelurk Bk Hip-Thigh.R
-* FO4 Mirelurk Bk Kne-Clf.R
-* FO4 Mirelurk Bk Foot.R
-* FO4 Mirelurk Bk Hip-Thigh.L
-* FO4 Mirelurk Bk Kne-Clf.L
-* FO4 Mirelurk Bk Foot.L
-* FO4 Dog Fr Knee.L
-* FO4 Dog Fr Calf.L
-* FO4 Dog Fr Heel+Arch.L
-* FO4 Dog Fr Paw.L
-* FO4 Dog Bk Knee.L
-* FO4 Dog Bk Calf.L
-* FO4 Dog Bk Heel+Arch.L
-* FO4 Dog Bk Paw.L
-* FO4 Dog Bk Knee.R
-* FO4 Dog Bk Calf+Heel.R
-* FO4 Dog Bk Arch.R
-* FO4 Dog Bk Paw.R
-* FO4 Dog Fr Knee.R
-* FO4 Dog Fr Calf.R
-* FO4 Dog Fr Heel+Arch.R
-* FO4 Dog Fr Paw.R
-* FO4 Behemoth Arm+Elbow.R
-* FO4 Behemoth 4 Arm.R
-* FO4 Behemoth Hand.R
-* FO4 Behemoth Arm+Elbow.L
-* FO4 Behemoth 4 Arm.L
-* FO4 Behemoth Hand.L
-* FO4 Behemoth Calf.R
-* FO4 Behemoth Foot.R
-* FO4 Behemoth Calf.L
-* FO4 Robot 3 Torso
+There's also an external ssf file. The filepath will be stored in a "FO4_SEGMENT_FILE" Custom Property on the Blender object. You can set it yourself should you need to.
 
+## Naming Convention
 
+To ensure you can export the right segment structure, segments and subsegments are implemented as verted groups with magic names:
+
+* Segments have names of the form "FO4 Seg ###", where the #'s are digits. 
+
+* Subsegments for dismembering have the form "FO4 Seg ### | ### | ###". The first section is the parent segment name. Since that parent segment won't have any vertices assigned to it (segments with subsegments never do), you don't have to create it explicitly as its own vertex group.
+
+    * The second section is the user index--either a small integer that defines the order of the subsegments, or a body part number such as 32 for head. You can use the number or use a body part name, listed below.
+
+    * The third section is the material hash, in decimal or hex. Hex numbers start with '0x'. For known dismember parts, you can use the dismember name, listed below. 
+
+    * Subsegments can also omit the third section (the material) if it's not used in the particular nif.
+
+On import, the system will do its best to give you reasonable vertex group names but since there is duplication, it may just give you numbers for the parts instead of the part names. You can safely rename them.
+
+### Example segment names
+> "FO4 Seg 003" -- A segment
+
+> "FO4 Seg 002 | 001 | Thigh.R" -- A dismember subsegment under segment "FO4 Seg 002", using the "Thigh.R" material.
+
+> "FO4 Seg 000 | Hair Top | Head" -- A body part subsegment for top hair. These are defined using the "Head" material.
+
+> "FO4 Seg 001 | Hair Top" -- A body part that doesn't use the material field.
+
+> "FO4 Seg 001 | Hair Top | 0x1234" -- A body part providing the material by number rather than name.
+
+## Body Part Names
+    "Hair Top": 30
+    "Hair Long": 31
+    "Head": 32
+    "HP-Neck": 33
+    "Hand": 35
+    "[U] Torso": 36
+    "[U] L Arm": 37
+    "[U] R Arm": 38
+    "[U] L Leg": 39
+    "[U] R Leg": 40
+    "[A] Torso": 41
+    "[A] L Arm": 42
+    "[A] R Arm": 43
+    "[A] L Leg": 44
+    "[A] R Leg": 45
+    "Headband": 46
+    "Eyes": 47
+    "Beard": 48
+    "Mouth": 49
+    "Neck": 50
+    "Ring": 51
+    "Scalp": 52
+    "Decapitation": 53
+    "Unnamed 54": 54
+    "Unnamed 55": 55
+    "Unnamed 56": 56
+    "Unnamed 57": 57
+    "Unnamed 58": 58
+    "Shield": 59
+    "Pipboy": 60
+    "FX": 61
+    "Head Meatcap": 100
+    "Body Meatcap": 101
+
+## Dismember Names
+    "Calf.L": 0x4630dac2
+    "Calf.R": 0x22324321
+    "Foot.L": 0xa3e42571 
+    "Foot.R": 0xc7e6bc92 
+    "Hand.L": 0xD5EECA9A 
+    "Hand.R": 0xB1EC5379
+    "Head": 0x86b72980
+    "HP-Neck": 0x3D6644AA
+    "Lo Arm.L": 0x212251d8
+    "Lo Arm.R": 0x6fc3fbb2
+    "Neck": 0x0155094f
+    "Thigh.L": 0x865d8d9e 
+    "Thigh.R": 0xbf3a3cc5 
+    "Up Arm.L": 0xfc03dc25 
+    "Up Arm.R": 0xb2e2764f 
+    "Ghoul Up Arm.R": 0x2a549ee1 
+    "Ghoul Lo Arm.R": 0xf775131c 
+    "Ghoul Hand.R": 0x85342e3c 
+    "Ghoul Up Arm.L": 0x4e560702
+    "Ghoul Lo Arm.L": 0x93778aff
+    "Ghoul Hand.L": 0x5ae407df 
+    "Death Claw Neck": 0xc0f43cc3
+    "Death Claw Up Arm.R": 0xf2ba1077
+    "Death Claw Elbow.R": 0xf4e10d0d
+    "Death Claw Hand.R": 0xe2da5319
+    "Death Claw Up Arm.L": 0x17932e95
+    "Death Claw Elbow.L": 0x0861e2c0
+    "Death Claw Hand.L": 0x8beb7000
+    "Ghoul Thigh.R": 0x9af9d18c
+    "Ghoul Calf.R": 0x8e0daa93
+    "Ghoul Foot.R": 0x6bd95520
+    "Ghoul Thigh.L": 0xa325b267
+    "Ghoul Calf.L": 0x51dd8370
+    "Ghoul Foot.L": 0xb4097cc3
+    "Mut Hound Fr Up Leg.L": 0x99338c09
+    "Mut Hound Fr Lo Leg.L": 0x7491a630
+    "Mut Hound Fr Foot.L": 0x8a99ba3f
+    "Mut Hound Bk Thigh.L": 0xa7860026
+    "Mut Hound Bk Knee.L": 0xaf6a52d7
+    "Mut Hound Bk Ankle.L": 0xb42c3610
+    "Mut Hound Bk Foot.L": 0x6e284ec0
+    "Mut Hound Bk Thigh.R": 0x0e97871c
+    "Mut Hound Bk Knee.R": 0x02433b3b
+    "Mut Hound Bk Ankle.R": 0x1d3db12a
+    "Mut Hound Bk Foot.R": 0x20c9e4aa
+    "Mut Hound Fr Up Leg.R": 0x5f96443c
+    "Mut Hound Fr Lo Leg.R": 0xdd80210a
+    "Mut Hound Fr Foot.R": 0x4c3c720a
+    "Mirelurk Fr Up Arm.R": 0xa5f4be71
+    "Mirelurk Fr Lo Arm.R": 0x99eb64eb
+    "Mirelurk Claw.R": 0x3c9df64f
+    "Mirelurk Shoulder.L": 0x40f66ca4
+    "Mirelurk Up Arm.L": 0xc1f62792
+    "Mirelurk Elbow.L": 0xf0da47f2
+    "Mirelurk Claw.L": 0x55acd556
+    "Mirelurk Fr Hip.R": 0x064f59cd
+    "Mirelurk Fr Thigh.R": 0x5b033df6
+    "Mirelurk Calf.R": 0x15fc7bad
+    "Mirelurk Foot.R": 0xf028841e
+    "Mirelurk Hip-Thigh.L": 0xf62a541a
+    "Mirelurk Kne-Clf.L": 0x5b1dd1c7
+    "Mirelurk Fr Foot.L": 0xbec92e74
+    "Mirelurk Bk Hip-Thigh.R": 0xfc5546b8
+    "Mirelurk Bk Kne-Clf.R": 0x24a15449
+    "Mirelurk Bk Foot.R": 0xc175abfa
+    "Mirelurk Bk Hip-Thigh.L": 0xb2b4ecd2
+    "Mirelurk Bk Kne-Clf.L": 0xc1886aab
+    "Mirelurk Bk Foot.L": 0x245c9518
+    "Dog Fr Knee.L": 0x5530c47b
+    "Dog Fr Calf.L": 0xcc3995c1
+    "Dog Fr Heel+Arch.L": 0xbd2750cf
+    "Dog Fr Paw.L": 0x77fe1ec8
+    "Dog Bk Knee.L": 0x52f7244b
+    "Dog Bk Calf.L": 0xcbfe75f1
+    "Dog Bk Heel+Arch.L": 0xfe31ace4
+    "Dog Bk Paw.L": 0x08eb5fa0
+    "Dog Bk Knee.R": 0x8d270da8
+    "Dog Bk Calf+Heel.R": 0x142e5c12
+    "Dog Bk Arch.R": 0x9a333507
+    "Dog Bk Paw.R": 0x61da7cb9
+    "Dog Fr Knee.R": 0x8ae0ed98
+    "Dog Fr Calf.R": 0x13e9bc22
+    "Dog Fr Heel+Arch.R": 0xd925c92c
+    "Dog Fr Paw.R": 0x1ecf3dd1
+    "Behemoth Arm+Elbow.R": 0x8c5ae189
+    "Behemoth 4 Arm.R": 0x071dfd97
+    "Behemoth Hand.R": 0xded0fadf
+    "Behemoth Arm+Elbow.L": 0xc2bb4be3
+    "Behemoth 4 Arm.L": 0x3e7a4ccc
+    "Behemoth Hand.L": 0xe7b74b84
+    "Behemoth Calf.R": 0xa411c600
+    "Behemoth Foot.R": 0xac900af3
+    "Behemoth Calf.L": 0xc0135fe3
+    "Behemoth Foot.R": 0x95f7bba8
+    "Robot 3 Torso": 0x3d6644aa
