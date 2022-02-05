@@ -10,7 +10,7 @@ FO4 uses a method of segmenting nifs entirely different from Skyrim:
 
 * The first segment is always empty. 
 
-* Some nifs have additional empty segments before getting to the first with subsegments, or have empty segments between segments with subsegments. These are important, for reasons that aren’t clear. So make sure you create them in Blender with names that will result in exporting in the right order.
+* Some nifs have additional empty segments before getting to the first with subsegments, or have empty segments between segments with subsegments. These are important. So make sure you create them in Blender with names that will result in exporting in the right order.
 Order matters for subsegments too. That order is always the same as the user index order.
 
 * Bone ID may be duplicated across different types of nif--e.g. Supermutant and Human arms use the same bone IDs, but their hands do not.
@@ -34,6 +34,7 @@ To ensure you can export the right segment structure, segments and subsegments a
 On import, the system will do its best to give you reasonable vertex group names but since there is duplication, it may just give you numbers for the parts instead of the part names. You can safely rename them.
 
 ### Example segment names
+
 > "FO4 Seg 003" -- A segment
 
 > "FO4 Seg 002 | 001 | Thigh.R" -- A dismember subsegment under segment "FO4 Seg 002", using the "Thigh.R" material.
@@ -43,6 +44,21 @@ On import, the system will do its best to give you reasonable vertex group names
 > "FO4 Seg 001 | Hair Top" -- A body part that doesn't use the material field.
 
 > "FO4 Seg 001 | Hair Top | 0x1234" -- A body part providing the material by number rather than name.
+
+## Details on segmentation
+
+It seems that segmentation has to match across all nifs used in a skin in order for dismembering to work. E.g. for a body:
+* Seg 0 = nothing
+* Seg 1 = head/neck if any (humans don't have one in the body nif, supermutants and others do, but the segment is always there)
+* Seg 2 = right arm
+* Seg 3 = torso
+* Seg 4 = left arm;
+* Seg 5 = right leg
+* Seg 6 = left leg
+
+Then the human hands have matching segments. Seg 0, 1 are empty. Seg 2 contains the one subsegment which is the right hand. Seg 3 is empty, holding the place of the torso. Seg 4 has one subsegment for the left hand. So the structure matches up even though the subsegments are different.
+
+Supermutants do the same except their hands are part of the body nif, so they have an extra subsegment under segments 2 and 4 containing the hand.
 
 ## Body Part Names
     "Hair Top": 30
