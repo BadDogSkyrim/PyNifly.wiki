@@ -191,9 +191,32 @@ Supermutants do the same except their hands are part of the body nif, so they ha
     "Behemoth Calf.L": 0xc0135fe3
     "Behemoth Foot.R": 0x95f7bba8
     "Robot 3 Torso": 0x3d6644aa
+
 ## Common Structures
 ### Humanoid Heads
     FO4 Seg 000
     FO4 Seg 001 | Head | Head
     FO4 Seg 002
     FO4 Seg 003 | HP-Neck | Neck
+
+### Humanoid Bodies
+    FO4 Seg 000
+    FO4 Seg 001
+    FO4 Seg 002 | 000 | Up Arm.R
+    FO4 Seg 002 | 001 | Up Arm.R
+    FO4 Seg 002 | 002 | Up Arm.R
+    FO4 Seg 002 | 003 | Lo Arm.R
+    FO4 Seg 003
+    FO4 Seg 004 | 000 | Up Arm.L
+    FO4 Seg 004 | 001 | Up Arm.L
+    FO4 Seg 004 | 002 | Up Arm.L
+    FO4 Seg 004 | 003 | Lo Arm.L
+    FO4 Seg 005 | 000 | Thigh.R
+    FO4 Seg 005 | 001 | Thigh.R
+    FO4 Seg 005 | 002 | Thigh.R
+    FO4 Seg 005 | 003 | Calf.R
+    FO4 Seg 005 | 004 | Foot.R
+    FO4 Seg 006 | 000 | Thigh.L
+    FO4 Seg 006 | 001 | Thigh.L
+    FO4 Seg 006 | 002 | Thigh.L
+    FO4 Seg 005 | 003 | Calf.L
