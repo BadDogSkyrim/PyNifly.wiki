@@ -219,4 +219,5 @@ Supermutants do the same except their hands are part of the body nif, so they ha
     FO4 Seg 006 | 000 | Thigh.L
     FO4 Seg 006 | 001 | Thigh.L
     FO4 Seg 006 | 002 | Thigh.L
-    FO4 Seg 005 | 003 | Calf.L
+    FO4 Seg 006 | 003 | Calf.L
+    FO4 Seg 006 | 004 | Foot.L
