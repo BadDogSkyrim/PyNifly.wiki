@@ -22,13 +22,14 @@ The design philosophy is that everything should just work, by default. A round t
 * --> Bones will be added as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
 * --> Bones and their vertex groups will be renamed to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
-* FO4-style subsegments will be represented as vertex groups and given [names as you'd see in OutfitStudio](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Subsegments). Vertex groups will be created and given names, but they'll have no contents if they have subsegments. 
+* FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
 
-_Workflow_: If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
+### Workflow
+If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
 
-If you're working with a head part, import the base mesh then import .tri and chargen .tri with the base mesh selected. All the tris will get loaded onto the one mesh.
+**If you're working with a head part**, import the base mesh then import .tri and chargen .tri with the base mesh selected. All the tris will get loaded onto the one mesh.
 
-If you're working with a FO4 head, import the head and then import the _facebones head. Delete everything _except_ the skin_bone_ vertex groups, then copy weights from the facebone head to the regular using "Mix" (not "Replace"). You'll get one head with both normal and facebones weights that you can edit and then export in one step.
+**If you're working with a FO4 head**, import the head and then import the _facebones head. Delete everything _except_ the skin_bone_ vertex groups, then copy weights from the facebone head to the regular using "Mix" (not "Replace"). You'll get one head with both normal and facebones weights that you can edit and then export in one step.
 
 ### A note on positioning, scale, and transforms
 
@@ -55,7 +56,7 @@ Importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates correspon
 
 ### Extra Data
 
-StringExtraData, BehaviorGraphExtraData, and BSClothExtraData nodes are imported into Blender "empty" object. [More info here](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes).
+ExtraData nodes are imported into Blender "empty" objects. [More info here](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes).
 
 ## Working in Blender
 
@@ -125,7 +126,7 @@ All of LE plus
 
 * A mesh object must be selected to be exported. If its parent is an armature, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file.
 * If any selected meshes have shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
-* FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename.
+* FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Select both skeletons to export both normal and facebones variants at once.
 * Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature.
 * If you import a nif, the shape will have a material and the shader will be set up to export correctly, so you'll have a working shader in the nif.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
