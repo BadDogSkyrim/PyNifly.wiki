@@ -12,7 +12,7 @@ Skyrim collisions are structured as:
 
 Collision object represents the collision:
 * Represented as an Empty object in blender. No parent (because the parent might be a bone, and that gets complicated).
-* Target -- the node the collision is applied to. May be a bone or root node. (Maybe also a TriShape node?)
+* Target -- the node the collision is applied to. May be a bone, root node, or other node. 
 * Collision flags. See bhkCOFlags below.
 * Child is a single Collision Body.
 
