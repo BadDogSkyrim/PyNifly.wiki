@@ -27,17 +27,6 @@ Collision Shape represents the collision itself. There are many different types,
 * Material property defines the type of material the collision mimics. See SkyrimHavokMaterial below.
 
 ### In Blender
-
-**Root node**
-* The root node is not represented in Blender directly. Instead its properties--block type, flags, and name--are custom properties on the top-level shapes in the nif. This lets you separate shapes in a nif without losing the root information. If you export multiple shapes and they have different root node properties, the exporter will select one randomly.
-* See RootFlags below for root node flags.
-* Special top-level nodes are represented as child objects, such as BSInvMarker, BSXFlags, ExtraData, and collision nodes.
-(True for all nifs, not just collisions)
-
-**Grouping nodes**
-* Some NiNodes seem to be created only to group shapes--e.g. the leeks in skyrim have several NiTriShapes under a node that is controlled by a collision object. Such nodes can be represented explicitly by creating an Empty object with the name "NiNode*".
-(Not yet implemented)
-
 **Collision Node**
 * Collision nodes have names that start with "bhkCollisionObject"
 * Flags are a custom property "bhkCollision_Flags"
