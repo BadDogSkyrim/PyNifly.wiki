@@ -54,6 +54,9 @@ This positioning is done with the object transform in Blender, visible on the *O
 
 Importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates corresponding blender shader nodes. Only diffuse, normal, specular, and subsurface textures are used by blender. On export, the Blender shader information is written to the nif as accurately as possible. Any texture slots not used by blender are stashed and written on export. [Details on how shaders are handled can be found here](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders).
 
+### Root Node
+There's some extra handling for the root node. See [here](https://github.com/BadDogSkyrim/PyNifly/wiki/Root-Nodes).
+
 ### Extra Data
 
 ExtraData nodes are imported into Blender "empty" objects. [More info here](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes).
