@@ -1,15 +1,18 @@
 PyNifly will import and export shaders. On import, we do our best to duplicate the shader attributes in Blender, setting up a material and node tree for the shape. On export, we analyze the node tree and export the equivalent to the nif. Any attributes that don't have a Blender equivalent are stored in custom properties on the material and written out on export. You can edit them directly if you know what you're doing.
 
-NOTE that the exporter will look at the Blender shader node tree and Blender attributes and set the values in the output nif accordingly. If you change the shader nodes or property values, the output will change (and it's probably not too hard to confuse the exporter completely). So be careful what you do. If things aren't behaving as you expect, import a good nif and copy the shader structure the importer created.
+NOTE that the exporter will look at the Blender shader node tree and Blender attributes and set the values in the output nif accordingly. If you change the shader nodes or property values, the output will change (and it's not hard to confuse the exporter completely). So be careful what you do. If things aren't behaving as you expect, import a good nif and copy the material the importer created.
+
+Shaders use flags and magic values. These will be translated into text by the importer, and back again by the exporter. See below for the possible values. For flags, where more than one may be set, the values will be separated by " | ", e.g. "SPECULAR | SKINNED | ZBUFFER_TEST".
 
 BSLightingShaderProperty and BSEffectShaderProperty nodes are both supported. The first is general use; the second is used by FO4 for glass in eyeglasses and helmet visors.  
 
+## BSLightingShaderProperty 
 For BSLightingShaderProperty nodes the properties are used as follows:
 
-# Shader Properties
-* **Shader Type** -- Read and written. Stored in a Blender property. Not used in Blender.
-* **Shader_Flags_1** -- Read and written, also stored in a Blender property. On read, if model_space_normal is set, the Blender normal map is set to object mode and the green and blue channels are swapped to match Blender's convention. On write, the model_space_normal bit is overwritten to match Blender's normal map.
-* **Shader_Flags_2** -- Read and written, and stored in a blender property. On write, vertex_colors bit is set or cleared depending on whether the shape has vertex colors.
+* **Shader node name** -- The node's name. In FO4, the shader node name is the path to the materials file to use. This is stored and can be set as Blender custom property `BSLSP_Shader_Name` on the Blender object's material.
+* **Shader Type** (see BSLSPShaderType below) -- Read and written. Stored in a Blender property. Not used in Blender.
+* **Shader_Flags_1** (see ShaderFlags1) -- Read and written, also stored in a Blender property. On read, if model_space_normal is set, the Blender normal map is set to object mode and the green and blue channels are swapped to match Blender's convention. On write, the model_space_normal bit is overwritten to match Blender's normal map.
+* **Shader_Flags_2** (see ShaderFlags2) -- Read and written, and stored in a blender property. On write, vertex_colors bit is set or cleared depending on whether the shape has vertex colors.
 * **UV_Offset_U, UV_Offset_V** -- Stored in blender properties and exported, not otherwise used.
 * **UV_Scale_U, UV_Scale_V** -- Stored in blender properties and exported, not otherwise used.
 * **Emissive_Color** -- Used for the "Emission" color of the Blender shader node. Exported.
@@ -23,10 +26,34 @@ For BSLightingShaderProperty nodes the properties are used as follows:
 * **Soft_Lighting**, aka "Lighting Effect 1" -- Stored in Blender properties and exported, not otherwise used.
 * **Rim_Light_Power**, aka "Lighting Effect 2" -- Stored in Blender properties and exported, not otherwise used.
 * **Skin Tint Color** -- Stored in Blender properties and exported, not otherwise used. Note this does appear to be used in-game when the "Skin Tint" shader is used. (But not when the face tint shader is used, which limits its usefulness.) If you want to set the skin tint value, set the custom property directly.
-* **Shader node name** (FO4 only) -- In FO4, the shader node name is the path to the materials file to use. This is stored and can be set as Blender custom property `BSLSP_Shader_Name` on the Blender object's material.
-## Alpha Property
+
+## BSEffectShaderProperty
+    Shader_Flags_1
+    Shader_Flags_2
+    UV_Offset_U
+    UV_Offset_V
+    UV_Scale_U
+    UV_Scale_V
+    Tex_Clamp_Mode
+    Lighting_Influence
+    Env_Map_Min_LOD
+    Falloff_Start_Angle
+    Falloff_Stop_Angle
+    Falloff_Start_Opacity
+    Falloff_Stop_Opacity
+    Emissive_Color_R
+    Emissive_Color_G
+    Emissive_Color_B
+    Emissive_Color_A
+    Emissive_Mult
+    Soft_Falloff_Depth
+    Env_Map_Scale
+
+## NiAlphaProperty Node
+Created on export when the shape uses transparency.
 * **flags** -- Low bit ("Enable Blending" in nifskope) sets the Blender "Blend Mode" to "Alpha Clip" or "Alpha Blend" and on export is set to the Blender value.
 * **threshold** -- Sets the "clip threshold" in Blender and on export is set to the Blender value.
+
 ## Texture paths
 * Texture paths are relative to their parent nif, if possible. They are absolute paths in Blender, but truncated to the "textures" folder on export.
 * The diffuse texture provides the color in Blender. If there's an alpha property, it also supplies the alpha value, and the material is set up to show transparency.
@@ -38,3 +65,96 @@ For BSLightingShaderProperty nodes the properties are used as follows:
 * For FO4, the specular texture provides both specular (red channel) and glossiness/metallic (green channel). The importer separates the channels and feeds the appropriate inputs to the Blender shader. On export, the specular input to the shader sets the specular texture slot in the nif.
 * If a texture file can't be found the shader nodes are still created in Blender to make it easier to set things up later.
 * On export, the texture file paths are truncated to the leading "textures" so they'll be relative to the game directory.
+
+## Special Values
+
+### BSLSPShaderType
+    Default = 0
+    Environment_Map = 1
+    Glow_Shader = 2
+    Parallax = 3
+    Face_Tint = 4
+    Skin_Tint = 5
+    Hair_Tint = 6
+    Parallax_Occ = 7
+    Multitexture_Landscape = 8
+    LOD_Landscape = 9
+    Snow = 10
+    MultiLayer_Parallax = 11
+    Tree_Anim = 12
+    LOD_Objects = 13
+    Sparkle_Snow = 14
+    LOD_Objects_HD = 15
+    Eye_Envmap = 16
+    Cloud = 17
+    LOD_Landscape_Noise = 18
+    Multitexture_Landscape_LOD_Blend = 19
+    FO4_Dismemberment = 20
+
+### ShaderFlags1
+    SPECULAR = 1 << 0
+    SKINNED = 1 << 1
+    TEMP_REFRACTION = 1 << 2
+    VERTEX_ALPHA = 1 << 3
+    GREYSCALE_COLOR = 1 << 4
+    GREYSCALE_ALPHA = 1 << 5
+    USE_FALLOFF = 1 << 6
+    ENVIRONMENT_MAPPING = 1 << 7
+    RECEIVE_SHADOWS = 1 << 8
+    CAST_SHADOWS = 1 << 9
+    FACEGEN_DETAIL_MAP = 1 << 10
+    PARALLAX = 1 << 11
+    MODEL_SPACE_NORMALS = 1 << 12
+    NON_PROJECTIVE_SHADOWS = 1 << 13
+    LANDSCAPE = 1 << 14
+    REFRACTION = 1 << 15
+    FIRE_REFRACTION = 1 << 16
+    EYE_ENVIRONMENT_MAPPING = 1 << 17
+    HAIR_SOFT_LIGHTING = 1 << 18
+    SCREENDOOR_ALPHA_FADE = 1 << 19
+    LOCALMAP_HIDE_SECRET = 1 << 20
+    FACEGEN_RGB_TINT = 1 << 21
+    OWN_EMIT = 1 << 22
+    PROJECTED_UV = 1 << 23
+    MULTIPLE_TEXTURES = 1 << 24
+    REMAPPABLE_TEXTURES = 1 << 25
+    DECAL = 1 << 26
+    DYNAMIC_DECAL = 1 << 27
+    PARALLAX_OCCLUSION = 1 << 28
+    EXTERNAL_EMITTANCE = 1 << 29
+    SOFT_EFFECT = 1 << 30
+    ZBUFFER_TEST = 1 << 31
+
+### ShaderFlags2
+    ZBUFFER_WRITE = 1
+    LOD_LANDSCAPE = 1 << 1
+    LOD_OBJECTS = 1 << 2
+    NO_FADE = 1 << 3
+    DOUBLE_SIDED = 1 << 4
+    VERTEX_COLORS = 1 << 5
+    GLOW_MAP = 1 << 6
+    ASSUME_SHADOWMASK = 1 << 7
+    PACKED_TANGENT = 1 << 8
+    MULTI_INDEX_SNOW = 1 << 9
+    VERTEX_LIGHTING = 1 << 10
+    UNIFORM_SCALE = 1 << 11
+    FIT_SLOPE = 1 << 12
+    BILLBOARD = 1 << 13
+    NO_LOD_LAND_BLEND = 1 << 14
+    ENVMAP_LIGHT_FADE = 1 << 15
+    WIREFRAME = 1 << 16
+    WEAPON_BLOOD = 1 << 17
+    HIDE_ON_LOCAL_MAP = 1 << 18 
+    PREMULT_ALPHA = 1 << 19
+    CLOUD_LOD = 1 << 20
+    ANISOTROPIC_LIGHTING = 1 << 21
+    NO_TRANSPARENCY_MULTISAMPLING = 1 << 22
+    UNUSED01 = 1 << 23
+    MULTI_LAYER_PARALLAX = 1 << 24
+    SOFT_LIGHTING = 1 << 25
+    RIM_LIGHTING = 1 << 26
+    BACK_LIGHTING = 1 << 27
+    UNUSED02 = 1 << 28
+    TREE_ANIM = 1 << 29
+    EFFECT_LIGHTING = 1 << 30
+    HD_LOD_OBJECTS = 1 << 31
