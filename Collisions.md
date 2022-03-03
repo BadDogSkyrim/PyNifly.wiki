@@ -44,6 +44,9 @@ Collision Shape represents the collision itself. There are many different types,
 * The name of the object determines the type of shape, e.g. "bhkBoxShape.*" indicates a bhkBoxShape, where * can be anything.
 * Custom properties on the shape determine the object.
 
+### bhkBoxShape
+* Collision is a simple box. Dimensions are determined by the width and height of whatever Blender object you use, so the Blender object does not have to be a simple box--for example, it could be a copy of the object you're applying the collision to.
+
 ## bhkCOFlags
     ACTIVE = 1
     NOTIFY = 1 << 2
