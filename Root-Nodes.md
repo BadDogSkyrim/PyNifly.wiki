@@ -4,8 +4,7 @@ When the root is a NiNode with the usual properties, it can be ignored both on i
 * See RootFlags below for root node flags.
 
 **Grouping nodes**
-* Some NiNodes seem to be created only to group shapes--e.g. the leeks in skyrim have several NiTriShapes under a node that is controlled by a collision object. Such nodes can be represented explicitly by creating an Empty object with the name "NiNode*".
-(Not yet implemented)
+* Some NiNodes seem to be created only to group shapes--e.g. the leeks in skyrim have several NiTriShapes under a node that is controlled by a collision object. Such nodes can be represented explicitly by creating an Empty object with the name "NiNode*". Children of that object will be exported as children of the corresponding NiNode.
 
 ### RootFlags
     HIDDEN = 1
