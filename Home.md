@@ -24,6 +24,7 @@ The design philosophy is that everything should just work, by default. A round t
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
 * Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as empty nodes with the same parent/child relationships as in the nif.
+* Collisions, if they are a supported type, are imported as blender objects.
 
 ### Workflow
 If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
