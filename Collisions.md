@@ -5,47 +5,46 @@ Much of this info comes from https://wiki.beyondskyrim.org/wiki/Arcane_Universit
 
 ## Skyrim
 
-Skyrim collisions are structured as:
-* Collision object, which owns
-* Collision body, which owns
+Skyrim collisions are structured as a:
+* Collision object, which owns a
+* Collision body, which owns a
 * Collision shape
 
-Collision object represents the collision:
-* Represented as an Empty object in blender. No parent (because the parent might be a bone, and that gets complicated).
-* Target -- the node the collision is applied to. May be a bone, root node, or other node. 
-* Collision flags. See bhkCOFlags below.
-* Child is a single Collision Body.
+The collision object represents the collision. It has a target, which the thing the collision affects and which it's attached to. It has a single child which is its body and defines how the collision behaves.
 
-Collision Body can be one of bhkRigidBody or bhkRigidBodyT. The "T" suffix means the Collision Body can have a transform. 
-* Represented as an Empty Blender object, child of the Collision Object.
-* pynBlockname custom property in Blender holds "bhkRigidBody" or "bhkRigidBodyT" 
-* Properties define how the collision behaves. They are stored as custom properties on the object. See bhkRigidBodyProps below.
-* Child is a single collision shape.
+The collision body is a single node that mostly holds a mess of properties to define the collision behavior. It is the parent of a single Collision Shape object.
 
-Collision Shape represents the collision itself. There are many different types, not all of which are supported. Right now:
-* bhkBoxShape - a simple box. May be translated or rotated by its parent Collision Body.
-* Material property defines the type of material the collision mimics. See SkyrimHavokMaterial below.
+The collision shape can be one of a number of types. Right now only bhkBoxShape and bhkConvexVerticesShape are supported. bhkBoxShape is a simple box aligned on the axes. bhkConvexVerticesShape is a convex hull (like shrinkwrap in blender). Collision shapes have a "material", which is the material it mimics, and a "radius", which provides an extra margin around the collision object. So the actual collision is bigger than what you see by the radius amount.
+
+Collision measurements are in Havoc units, which are meters. Skyrim units are 1/64 of a yard. So the havoc units will be much smaller than you expect. The collision shape does the translation so it reflects the actual collision, but any properties such as the radius are not converted.
 
 ### In Blender
-**Collision Node**
-* Collision nodes have names that start with "bhkCollisionObject"
-* Flags are a custom property "bhkCollision_Flags"
-* The target node is a custom property also, "bhkCollision_Target". Value is the name of the target object (which may be the root node).
-* Collision nodes are generally children of the node they affect, and this will be the default.
+**Collision Object**
+* Collision Object nodes have names that start with "bhkCollisionObject". The name can have anything you like after that.
+* Flags are stored as a custom property "bhkCollision_Flags"
+* The target of the collision is the object's parent. If the target is a bone, the bone's armature will be the parent and the bone name will be stored in a custom property, 'pynCollisionTarget'. 
+* Collision object location and rotation don't matter. You can move them if they're in your way.
 
-**Collision body node**
-* The collision body is represented as an Empty object, child of the collision node. They have names starting with the name of the type of collision body, e.g. "bhkRigidBody".
-* Properties of the collision body are stored as custom properties. They tend to be complex, so copying an existing collision body is likely to be the usual practice.
+**Collision Body**
+* The collision body is represented as an Empty object, child of the collision object. They have names starting with the name of the type of collision body, either "bhkRigidBody" or "bhkRigidBodyT".
+* Properties of the collision body are stored as custom properties on the object. There are lots and they are complex, so copying an existing collision body is likely to be easiest.
+* "bhkRigidBodyT" bodies can transform the collision shape they are the parent of. But such a transform won't change the collision shape visually--the exporter does the math so the shape still covers the object correctly.
 
-**Collision shape node**
-* The actual collision shape is represented as a mesh object. The name represents the type of shape, e.g. "bhkBoxShape". It is a child of the collision body node it is related to.
-
-* Collision shapes are represented as ordinary blender objects.
-* The name of the object determines the type of shape, e.g. "bhkBoxShape.*" indicates a bhkBoxShape, where * can be anything.
-* Custom properties on the shape determine the object.
+**Collision Shape node**
+* The actual collision shape is represented as an ordinary mesh object. The name represents the type of shape, e.g. "bhkBoxShape". It is a child of the collision body node it is related to.
+* The name of the object determines the type of shape, e.g. "bhkBoxShape" indicates a bhkBoxShape. You can tack any suffix on the name you like.
+* Custom properties on the shape provide details, primarily the material the shape mimics.
+* The collision shape you end up with is WYSIWYG--if the collision shape covers the object in blender, it should cover it in the nif. Anything else is a bug.
 
 ### bhkBoxShape
 * Collision is a simple box. Dimensions are determined by the width and height of whatever Blender object you use, so the Blender object does not have to be a simple box--for example, it could be a copy of the object you're applying the collision to.
+* The box is aligned with the axes. (I haven't yet found a shape where it isn't.)
+* bhkBoxShape - a simple box, aligned with the axes. If you use a more complex shape, the shape exported will be a box surrounding your shape. It may be translated or rotated by its parent Collision Body if it's a bhkRigidBodyT.
+* The Material property defines the type of material the collision mimics. See SkyrimHavokMaterial below.
+
+### bhkConvexVerticesShape
+* Collision is a convex hull shrink-wrapped around the Blender shape--so your shape doesn't actually need to be a convex hull. Just remember, the shape is supposed to be simple.
+* These have material and radius just like other shapes.
 
 ## bhkCOFlags
     ACTIVE = 1
