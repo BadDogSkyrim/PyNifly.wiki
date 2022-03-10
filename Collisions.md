@@ -1,7 +1,4 @@
-[WIP]
-How collisions are/will be handled.
-
-Much of this info comes from https://wiki.beyondskyrim.org/wiki/Arcane_University:Mesh_Collisions
+Much of this info comes from https://wiki.beyondskyrim.org/wiki/Arcane_University:Mesh_Collisions; more of it came from Candoran2.
 
 ## Skyrim
 
