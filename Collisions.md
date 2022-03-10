@@ -1,6 +1,6 @@
 Much of this info comes from https://wiki.beyondskyrim.org/wiki/Arcane_University:Mesh_Collisions; more of it came from Candoran2.
 
-## Skyrim
+# Skyrim
 
 Skyrim collisions are structured as a:
 * Collision object, which owns a
@@ -15,19 +15,19 @@ The collision shape can be one of a number of types. Right now only bhkBoxShape 
 
 Collision measurements are in Havoc units, which are meters. Skyrim units are 1/64 of a yard. So the havoc units will be much smaller than you expect. The collision shape does the translation so it reflects the actual collision, but any properties such as the radius are not converted.
 
-### In Blender
-**Collision Object**
+# In Blender
+## Collision Object
 * Collision Object nodes have names that start with "bhkCollisionObject". The name can have anything you like after that.
 * Flags are stored as a custom property "bhkCollision_Flags"
 * The target of the collision is the object's parent. If the target is a bone, the bone's armature will be the parent and the bone name will be stored in a custom property, 'pynCollisionTarget'. 
 * Collision object location and rotation don't matter. You can move them if they're in your way.
 
-**Collision Body**
+## Collision Body
 * The collision body is represented as an Empty object, child of the collision object. They have names starting with the name of the type of collision body, either "bhkRigidBody" or "bhkRigidBodyT".
 * Properties of the collision body are stored as custom properties on the object. There are lots and they are complex, so copying an existing collision body is likely to be easiest.
 * "bhkRigidBodyT" bodies can transform the collision shape they are the parent of. But such a transform won't change the collision shape visually--the exporter does the math so the shape still covers the object correctly.
 
-**Collision Shape node**
+## Collision Shape 
 * The actual collision shape is represented as an ordinary mesh object. The name represents the type of shape, e.g. "bhkBoxShape". It is a child of the collision body node it is related to.
 * The name of the object determines the type of shape, e.g. "bhkBoxShape" indicates a bhkBoxShape. You can tack any suffix on the name you like.
 * Custom properties on the shape provide details, primarily the material the shape mimics.
