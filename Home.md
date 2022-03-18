@@ -1,6 +1,6 @@
 # Installation
 
-The latest version of the addon is available under "releases". Download and install like any other Blender addon.
+The latest version of the addon is available under "releases". Download and install like any other Blender addon. Works with V2.9+ and V3 of Blender, but I only do complete testing on V3, so beware.
 
 ## Upgrading
 
