@@ -36,12 +36,22 @@ Collision measurements are in Havoc units, which are meters. Skyrim units are 1/
 ### bhkBoxShape
 * Collision is a simple box. Dimensions are determined by the width and height of whatever Blender object you use, so the Blender object does not have to be a simple box--for example, it could be a copy of the object you're applying the collision to.
 * The box is aligned with the axes. (I haven't yet found a shape where it isn't.)
-* bhkBoxShape - a simple box, aligned with the axes. If you use a more complex shape, the shape exported will be a box surrounding your shape. It may be translated or rotated by its parent Collision Body if it's a bhkRigidBodyT.
+* If you use a more complex shape, the shape exported will be a box surrounding your shape. It may be translated or rotated by its parent Collision Body if it's a bhkRigidBodyT.
 * The Material property defines the type of material the collision mimics. See SkyrimHavokMaterial below.
+
+### bhkCapsuleShape
+* Collision is a pill shape. In Blender, the shape is just a cylinder--it will extend in a hemisphere at either end when exported.
+* You can rotate or scale the shape as a whole but don't edit the verts. The exporter will wrap a capsule shape around whatever you give it.
 
 ### bhkConvexVerticesShape
 * Collision is a convex hull shrink-wrapped around the Blender shape--so your shape doesn't actually need to be a convex hull. Just remember, the shape is supposed to be simple.
 * These have material and radius just like other shapes.
+
+### bhkListShape
+* Collects a list of collision shapes as children. Allows you to build up a complex collision from a bunch of simpler shapes. See `dlc01\weapons\falmerstaff\staff.nif` for an example.
+
+### bhkConvexTransformShape
+* Applies a transform to its child
 
 ## bhkCOFlags
     ACTIVE = 1
