@@ -6,10 +6,11 @@ Nodes handled correctly:
 * **BSClothExtraData** - Physics for cloth and hair in Fallout 4. The value is a blob of data. Just copy the Blender object as needed.
 * **BSInvMarker** - Contains a transform for viewing the mesh in the player's inventory.
 * **BSXFlags** - Contains a set of flags defining how the game should handle the mesh. See "BSX Flags" below.
+* **BSFurnitureMarkerNode** - Anchors interactions with furniture animations.
 
-Because they are their own node in the nif file, they are represented as Empty shapes in Blender. 
+Because each of these are are their own node in the nif file, they are represented as Empty shapes in Blender. 
 
-* The name indicates the type of extra data node. The exporter looks for the name/value pairs in the custom properties rather than at the name itself, so you can rename these objects freely.
+* The name indicates the type of extra data node. The exporter looks for the name/value pairs in the custom properties rather than at the name itself, so you can rename these objects freely (except BSFurnitureMarkerNode, which has to have that name with any suffix).
 * The *_Name custom property captures the name of the value
 * The *_Value property captures the value
 * If at the top level, they are put under the single collection that holds the entire import
@@ -31,3 +32,15 @@ Because they are their own node in the nif file, they are represented as Empty s
     MAGIC_SHADER_PARTICLES = 1 << 10
     LIGHTS = 1 << 11
     BREAKABLE = 1 << 12
+
+## Furniture Animation Type
+    SIT = 1
+    SLEEP = 2
+    LEAN = 4 
+
+## Furniture Entry Points
+    FRONT = 1
+    BEHIND = 1 << 1
+    RIGHT = 1 << 2
+    LEFT = 1 << 3
+    UP = 1 << 4
