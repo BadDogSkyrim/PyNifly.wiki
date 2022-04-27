@@ -25,9 +25,9 @@ Since collisions are meant to cover the actual mesh, they are imported as transl
 * Collision object location and rotation don't matter. You can move them if they're in your way.
 
 ## Collision Body
-* The collision body is represented as an Empty object, child of the collision object. They have names starting with the name of the type of collision body, either "bhkRigidBody" or "bhkRigidBodyT".
+* The collision body is represented as an Empty object, child of the collision object. They have names starting with the name of the type of collision body, either "bhkRigidBody" or "bhkRigidBodyT". 
 * Properties of the collision body are stored as custom properties on the object. There are lots and they are complex, so copying an existing collision body is likely to be easiest.
-* "bhkRigidBodyT" bodies can transform the collision shape they are the parent of. But such a transform won't change the collision shape visually--the exporter does the math so the shape still covers the object correctly.
+* "bhkRigidBodyT" bodies can transform the collision shape they are the parent of, when the collision shape doesn't specify absolute vertex positions. Specifying bhkRigidBodyT won't change the collision shape visually--the exporter does the math so the shape still covers the object correctly.
 
 ## Collision Shape 
 * The actual collision shape is represented as an ordinary mesh object. The name represents the type of shape, e.g. "bhkBoxShape". It is a child of the collision body node it is related to.
@@ -48,6 +48,7 @@ Since collisions are meant to cover the actual mesh, they are imported as transl
 ### bhkConvexVerticesShape
 * Collision is a convex hull shrink-wrapped around the Blender shape--so your shape doesn't actually need to be a convex hull. Just remember, the shape is supposed to be simple.
 * These have material and radius just like other shapes.
+* Use this with bhkRigidBody _not_ bhkRigidBodyT - since the verts are individually placed the transform isn't needed.
 
 ### bhkListShape
 * Collects a list of collision shapes as children. Allows you to build up a complex collision from a bunch of simpler shapes. See `dlc01\weapons\falmerstaff\staff.nif` for an example.
