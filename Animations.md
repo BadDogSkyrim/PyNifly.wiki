@@ -20,5 +20,6 @@ Everyone seems to generate HKX animation files from KF files. Looks like creatin
 
 Project steps:
 1. Check out what DocClox was doing and see if anything can be scavenged from that.
+1. Look at Anton's flying mod. Those wings are getting animated somehow.
 1. Generate KF files directly from Blender. Optionally run _hkxcmd_ automatically, or let the user do it.
 1. Figure out how to export part of an armature as a hkx skeleton. What's in this file? Nothing but hkxcmd and 3DS seem to write hkx files directly, so this may be irreproducible magic, unless we can find out what the 3DS exporter is doing.
