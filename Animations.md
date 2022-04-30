@@ -1,3 +1,7 @@
+Animations are not yet supported. This page contains notes on what we need to do to support them properly.
+
+***
+
 Necessary files to create
 - **Project file**: XML -> HKX
 * **Character file**: XML -> HKX
