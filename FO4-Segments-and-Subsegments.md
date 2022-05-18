@@ -10,7 +10,7 @@ FO4 uses a method of segmenting nifs entirely different from Skyrim:
 
 * The first segment is always empty. 
 
-* Some nifs have additional empty segments before getting to the first with subsegments, or have empty segments between segments with subsegments. These are important. So make sure you create them in Blender with names that will result in exporting in the right order.
+* Some nifs have additional empty segments before getting to the first with subsegments, or have empty segments between segments with subsegments. These are important--they are holding space for body parts that this nif does not have. So make sure you create them in Blender with names that will result in exporting in the right order.
 Order matters for subsegments too. That order is always the same as the user index order.
 
 * Bone ID may be duplicated across different types of nif--e.g. Supermutant and Human arms use the same bone IDs, but their hands do not.
@@ -47,7 +47,7 @@ On import, the system will do its best to give you reasonable vertex group names
 
 ## Details on segmentation
 
-It seems that segmentation has to match across all nifs used in a skin in order for dismembering to work. E.g. for a body:
+Segmentation has to match across all nifs used in a skin in order for dismembering to work. E.g. for a body:
 * Seg 0 = nothing
 * Seg 1 = head/neck if any (humans don't have one in the body nif, supermutants and others do, but the segment is always there)
 * Seg 2 = right arm
