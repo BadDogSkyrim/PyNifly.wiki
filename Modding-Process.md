@@ -20,6 +20,7 @@
 * Check UV is ready to reflect across X. Zero center seam.
 * Do bone weights and partitions. Make sure whisker weights are uniform base to tip.
 * Match neck seam and weights to body
+* Trial export to find partition problems
 
 ## Half-head to full-head checklist
 
