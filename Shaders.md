@@ -52,7 +52,7 @@ For BSLightingShaderProperty nodes the properties are used as follows:
 ## NiAlphaProperty Node
 Created on export when the shape uses transparency.
 * **flags** -- Low bit ("Enable Blending" in nifskope) sets the Blender "Blend Mode" to "Alpha Clip" or "Alpha Blend" and on export is set to the Blender value.
-* **threshold** -- Sets the "clip threshold" in Blender and on export is set to the Blender value.
+* **threshold** -- Sets the "clip threshold" in Blender (Settings tab on the material) and on export is set to the Blender value. 
 
 ## Texture paths
 * Texture paths are relative to their parent nif, if possible. They are absolute paths in Blender, but truncated to the "textures" folder on export.
