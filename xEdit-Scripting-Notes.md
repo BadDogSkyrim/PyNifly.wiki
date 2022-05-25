@@ -12,7 +12,9 @@ IwbElement: Any element. Every attribute/property of a form is a IwbElement. 'FU
 
 IwbFile: A plugin file that contains forms.
 
-FormID: A numeric reference to a specific form. The first two hex digits represent the file; the rest uniquely identify the form.
+FormID: A numeric reference to a specific form. The first two hex digits represent the file; the rest uniquely identify the form. 
+* The file part of a form ID can be a global load-order index or an index into the plugin's own masters. In practice, the various functions for returning a form ID don't seem to match their descriptions.
+* There's a stupid bug or limitation in handling large form IDs, where the top bit is set ($80000000 and up), possibly mixed up with when there are ESLs in the load order. In those cases straightforward functions like IntToHex and SetNativeValue fail. I've found it most reliable to build the form ID I want as a character string and store it using SetEditValue.
 
 ## Using the Entities
 
