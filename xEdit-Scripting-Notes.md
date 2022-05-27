@@ -22,6 +22,8 @@ FormID: A numeric reference to a specific form. The first two hex digits represe
 
 * An IwbElement may contain a reference to another form (E.g. RNAM in an NPC record.) The IwbElement is in the referencing record (the NPC) and setting it changes the NPC's race. If you want the form being referenced, use LinksTo().
 
+* MainRecordByEditorID does not seem to work on all types of records. In particular, it does not work on NPCs or Colors.
+
 # Working around Delphi Pascal limitations
 
 So far as I can tell, dynamic arrays don't work at all.
@@ -30,6 +32,6 @@ TStringLists do work in a few limited ways:
 * They are always indexed by integers. Use IndexOf to find where the one you want is, then use that index to access it.
 * They can hold a simple list of strings. Add the string, find it by IndexOf(). Get the string with Strings[i].
 * They can hold name/value pairs. Add the pair with Add('name=value'). Find the names with IndexOfName(). Find the value with ValueByIndex[i].
-* They can hold elements as objects. Add the object with AddObject(name, TObject(theElement)). Find the name with IndexOf(). Find the value with Objects[i]. Get the element back with ObjectToElement(). Yes, the names don't match other uses of TStringLists. Yes, it really is that stupid.
-* The only object I've reliably stored in a string list is an element, stored with TObject() and recovered with ObjectToElement(). Everything else fails.
+* They can hold elements as objects. Add the object with AddObject(name, theElement). Find the name with IndexOf(). Find the value with Objects[i]. Get the element back with ObjectToElement(). Contrary to the documentation, on store the element does not need to be wrapped with TObject(), and it's a performance hog. Yes, the names don't match other uses of TStringLists. Yes, it really is that stupid.
+* A TStringList can store elements or other string lists as objects. They might store other types of objects as well, but not arrays or any simple type.
 * Play close attention to when you're calling a function () vs. indexing an array []. The error message if you get it wrong is very confusing.
