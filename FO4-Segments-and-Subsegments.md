@@ -35,7 +35,7 @@ On import, the system will do its best to give you reasonable vertex group names
 
 ### Example segment names
 
-> "FO4 Seg 003" -- A segment
+> "FO4 Seg 003" -- A segment. 003 represents the body.
 
 > "FO4 Seg 006 | 001 | Thigh.R" -- A dismember subsegment under segment "FO4 Seg 002", using the "Thigh.R" material.
 
