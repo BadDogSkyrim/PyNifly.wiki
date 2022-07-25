@@ -131,6 +131,7 @@ All of LE plus
 
 * A mesh object must be selected to be exported. If its parent is an armature, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file.
 * If any selected meshes have shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
+* Bones will be exported with the root as their parent by default. If you need the bone hierarchy exported, select "Preserve Bone Hierarchy" on the export dialog.
 * FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Select both skeletons to export both normal and facebones variants at once.
 * Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature.
 * If you import a nif, the shape will have a material and the shader will be set up to export correctly, so you'll have a working shader in the nif.
