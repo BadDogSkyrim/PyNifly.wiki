@@ -16,11 +16,11 @@
 ## Half-head work
 * Whatever redesign you're doing
 * Create shape morph for opposite sex if you can get away with that
-* All morphs (Right-side only. Create shape keys for asymmetric morphs but don't do anything with them.)  
+* All symmetric right-side morphs Create shape keys for asymmetric morphs but don't do anything with them.
 * Check UV is ready to reflect across X. Zero center seam.
 * Do bone weights and partitions. Make sure whisker weights are uniform base to tip.
 * Match neck seam and weights to body
-* Trial export to find partition problems
+* Trial export to find partition problems. Fix them.
 
 ## Half-head to full-head checklist
 
