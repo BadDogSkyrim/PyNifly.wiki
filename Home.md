@@ -10,7 +10,7 @@ You may need to close Blender *again* and re-open before the new version takes. 
 
 # Usage
 
-The design philosophy is that everything should just work, by default. A round trip (import nif -> export nif) should work and result in the same nif you started with. (We're not there yet, but that's where we're going.) So there aren't very many switches and options yet. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
+The design philosophy is that everything should just work, by default. A round trip (import nif -> export nif) should work and result in the same nif you started with. So there aren't very many switches and options yet. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
 
 ## Importing models
 
@@ -19,8 +19,8 @@ The design philosophy is that everything should just work, by default. A round t
 * FO4 facebone nifs import and export correctly.
 * Shaders and extra data nodes are imported.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. 
-* --> Bones will be added as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
-* --> Bones and their vertex groups will be renamed to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name.
+* **_Bones will be added_** as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
+* _**Bones and their vertex groups will be renamed**_ to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
 * Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as empty nodes with the same parent/child relationships as in the nif.
@@ -31,7 +31,7 @@ If you're working on several body parts, import them one after another, selectin
 
 **If you're working with a head part**, import the base mesh then import .tri and chargen .tri with the base mesh selected. All the tris will get loaded onto the one mesh.
 
-**If you're working with a FO4 head**, import the head and then import the _facebones head. Delete everything _except_ the skin_bone_ vertex groups, then copy weights from the facebone head to the regular using "Mix" (not "Replace"). You'll get one head with both normal and facebones weights that you can edit and then export in one step.
+**If you're working with a FO4 head**, import the head and then import the "_facebones" head. Delete everything _except_ the "skin_bone" vertex groups, then copy weights from the facebone head to the regular using "Mix" (not "Replace"). You'll get one head with both normal and facebones weights that you can edit and then export in one step.
 
 ### A note on positioning, scale, and transforms
 
@@ -70,7 +70,7 @@ ExtraData nodes are imported into Blender "empty" objects. [More info here](http
 * To change a model to another game, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, weight paint, and add game-specific partitions as vertex groups.
 * It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
 * Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
-* The nif's normals are imported as custom normals so seams don't show. If you don't need them you can delete them in Object Data -> Geometry Data -> Custom Split Normals 
+* The nif's normals are imported as custom normals so seams don't show. If you don't need them you can delete them in Object Data -> Geometry Data -> Custom Split Normals. Note that a mesh using model space normals don't have normals on the vertices.
 
 ### Shape keys
 
