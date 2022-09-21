@@ -107,7 +107,7 @@ Vertex colors painted in Blender are written to the nif as you'd expect, but Ble
 ## Game-specific summaries
 
 ### Skyrim
-* _0 and _1 body/armor weights can be represented as shape keys with those names. Make each shape right and a single export will create both files. If your armor consists of several parts, make sure they all have both weights (even if the shape key doesn't do anything). Select all the parts and export.
+* _0 and _1 body/armor weights can be represented as shape keys with those names. Make each shape right and a single export will create both files. If your armor has several parts, both weights will be exported even if only some of the parts actually have the key.
 * Expression tris: The system knows what they are, so create shape keys named for each expression ("Aah", for example). A tri file will be exported for them.
 * Chargen tris: The system _doesn't_ know what they are, so any shape keys left over will be exported to a chargen tri. Shape keys starting with ">", "_", or "*" will not be exported to the chargen file.
 * BehaviorGraphExtraData nodes go with the nif, not any particular shape, so they have to be explicitly selected as part of the export.
@@ -133,7 +133,7 @@ All of LE plus
 * If any selected meshes have shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
 * Bones will be exported with the root as their parent by default. If you need the bone hierarchy exported, select "Preserve Bone Hierarchy" on the export dialog.
 * FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Select both skeletons to export both normal and facebones variants at once.
-* Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature.
+* Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature, or will default to whatever game you imported the mesh from.
 * If you import a nif, the shape will have a material and the shader will be set up to export correctly, so you'll have a working shader in the nif.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
 * If a face is in multiple partitions/segments, on export its vertices will be added to a new group called `"*MULTIPLE_PARTITIONS*"`. This can cause a CTD, so fix them. You may need to triangularize faces on the border between partitions, because the triangularization process can confuse the issue.
