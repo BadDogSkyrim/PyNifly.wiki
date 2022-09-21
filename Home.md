@@ -49,7 +49,7 @@ This positioning is done with the object transform in Blender, visible on the *O
 
 * Use the "Tri file with Nifly" option
 * If you have a Blender object selected and it has the same number of verts as the tri, the morphs will be imported into that object as shape keys. Otherwise, a new object is created.
-* The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have an object selected to import these files, because they have no base mesh information. Also the shape names *must* match, because these files can have tris for more than one shape. If there's no matching shape you'll get a warning and the message will tell you what it's looking for.
+* The system will import Bodyslide/Outfit Studio style tri files as well. Morphs that came from such a file will be marked with ">" in the shape key name. Note that you *must* have one or more objects selected to import these files, because they have no base mesh information. Also the shape names *must* match, because these files can have tris for more than one shape. If there's no matching shape you'll get a warning and the message will tell you what it's looking for.
 * Some older tris don't have correct UVs, which is fine because the games don't use the UV. They'll throw a warning but import correctly
 
 ### Shaders
