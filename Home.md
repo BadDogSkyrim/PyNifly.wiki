@@ -15,9 +15,9 @@ The design philosophy is that everything should just work, by default. A round t
 ## Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
-* Skyrim and FO4 nifs can be imported.  
+* Skyrim and FO4 nifs can be imported. 
 * FO4 facebone nifs import and export correctly.
-* Shaders and extra data nodes are imported.
+* Shaders and extra data nodes are imported. 
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. 
 * **_Bones will be added_** as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
 * _**Bones and their vertex groups will be renamed**_ to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name.
@@ -71,6 +71,8 @@ ExtraData nodes are imported into Blender "empty" objects. [More info here](http
 * It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
 * Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
 * The nif's normals are imported as custom normals so seams don't show. If you don't need them you can delete them in Object Data -> Geometry Data -> Custom Split Normals. Note that a mesh using model space normals don't have normals on the vertices.
+* Blender only has limited support for DDS files, and can't read some formats at all. So if you convert your files to PNG (in the same folder), the PNG version will be used instead. Similarly if you're using PNG files in a material you export, the extension will be changed to DDS in the exported nif.
+* When file paths are embedded in a nif (e.g. texture paths and bodytri paths) the exporter needs to know what path to write. If the files have the correct relative position to the Blender file, the correct filepath will be written. E.g. the Blender file is in C:/model; it uses texture C:/Model/textures/mymodel/pic_d.dds; the exported nif will refer to "textures/mymodel/pic_d.dds".
 
 ### Shape keys
 
