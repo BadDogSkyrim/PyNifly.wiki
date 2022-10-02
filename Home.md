@@ -128,6 +128,7 @@ All of LE plus
 * A Bodyslide tri file will be exported with the mesh if it has shape keys starting with ">", which marks a Bodyslide morph. The ">" will be stripped from the export. 
 * Bodyslide tri files can contain tris for multiple shapes. If you have multiple meshes selected, they will all go into the nif and all into the tri.
 * The nif will be written with a BODYTRI NiStringExtraData node so the morphs are available in game. There's a flag on the export panel to disable this feaure--if you're running the nif through Bodyslide, Bodyslide will write its own extra data.
+* The reference to the tri file stored in the nif is relative to the game root, not to the nif. So you need to export meshes that use bodytris to the same filetree the game uses. E.g. export a feet nif to "C:/mygamestuff/meshes/actors/character/character assets/newfeet.nif". The exporter will write a reference to "actors/character/character assets/newfeet.tri".
 
 ## Exporting
 
