@@ -25,13 +25,7 @@ The design philosophy is that everything should just work, by default. A round t
 * FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
 * Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as empty nodes with the same parent/child relationships as in the nif.
 * Collisions, if they are a supported type, are imported as blender objects.
-
-### Workflow
-If you're working on several body parts, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
-
-**If you're working with a head part**, import the base mesh then import .tri and chargen .tri with the base mesh selected. All the tris will get loaded onto the one mesh.
-
-**If you're working with a FO4 head**, import the head and then import the "_facebones" head. Delete everything _except_ the "skin_bone" vertex groups, then copy weights from the facebone head to the regular using "Mix" (not "Replace"). You'll get one head with both normal and facebones weights that you can edit and then export in one step.
+* Weapon and armor connect points have [special handling](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points)
 
 ### A note on positioning, scale, and transforms
 
@@ -65,14 +59,31 @@ ExtraData nodes are imported into Blender "empty" objects. [More info here](http
 
 ## Working in Blender
 
-* Models come parented to whatever part of the skeleton is included in the nif, plus bones all the way up to the root. The whole nif is loaded in its own collection. You can hide the armature but don't delete it because you'll need it for export.
-* Bones are renamed to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
-* To change a model to another game, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, weight paint, and add game-specific partitions as vertex groups.
-* It's fine to work with quads and without splitting the mesh along UV seams. That's taken care of during export.
-* Nif files only allow 4 weight groups per vertex. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
-* The nif's normals are imported as custom normals so seams don't show. If you don't need them you can delete them in Object Data -> Geometry Data -> Custom Split Normals. Note that a mesh using model space normals don't have normals on the vertices.
-* Blender only has limited support for DDS files, and can't read some formats at all. So if you convert your files to PNG (in the same folder), the PNG version will be used instead. Similarly if you're using PNG files in a material you export, the extension will be changed to DDS in the exported nif.
-* When file paths are embedded in a nif (e.g. texture paths and bodytri paths) the exporter needs to know what path to write. If the files have the correct relative position to the Blender file, the correct filepath will be written. E.g. the Blender file is in C:/model; it uses texture C:/Model/textures/mymodel/pic_d.dds; the exported nif will refer to "textures/mymodel/pic_d.dds".
+* **A whole nif is loaded in its own collection**. You organize the objects however you like in Blender, but you'll have to select all the right objects to export. Collections are convenient for keeping them together.
+
+* **If you're working on several body parts**, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
+
+* **If you're working with a head part**, import the base mesh then import .tri and chargen .tri with the base mesh selected. All the tris will get loaded onto the one mesh.
+
+* **If you're working with a FO4 head**, import the head and then import the "_facebones" head. Delete everything _except_ the "skin_bone" vertex groups, then copy weights from the facebone head to the regular using "Mix" (not "Replace"). You'll get one head with both normal and facebones weights that you can edit and then export in one step.
+
+* **Blender only has partial support for DDS files**. If you convert your DDS files to PNG, storing them in the same folders, the importer will use the PNG versions by preference. IceStorm's Texture Toolbox will do mass conversion. Similarly if you're using PNG files in a material you export, the extension will be changed to DDS in the exported nif.
+
+* **Extra data** and other additional nodes are represented as additional objects in Blender. To export, you need to select everything that should go into the nif. Collections can be useful for keeping all parts of a nif together.
+
+* **Skinned models** are parented to whatever part of the skeleton is included in the nif, plus (optionally) bones all the way up to the root. You can hide the armature but don't delete it because you'll need it for export.
+
+* **Humanoid bones are renamed** (optionally) to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
+
+* **To change a model to another game**, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, weight paint, and add game-specific partitions as vertex groups.
+
+* **It's fine to work with quads** and without splitting the mesh along UV seams. That's taken care of during export.
+
+* **Nif files only allow 4 weight groups per vertex**. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
+
+* **The nif's normals are imported as custom normals** so seams don't show. If you don't need them you can delete them in Object Data -> Geometry Data -> Custom Split Normals. Note that a mesh using model space normals don't have normals on the vertices.
+
+* **When file paths are embedded in a nif** (e.g. bodytri paths) the exporter needs to know what path to write. If the files have the correct relative position to the Blender file, the correct filepath will be written. E.g. the Blender file is in C:/model; it uses bodytri C:/Model/meshes/mymodel/themodel.nif; the exported nif will refer to "meshes/mymodel/themodel.tri".
 
 ### Shape keys
 
