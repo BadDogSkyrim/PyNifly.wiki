@@ -6,10 +6,12 @@ In game the part will be rendered at the location and orientation of the connect
 * Child connect points are represented as an EMPTY.
 * If a child connect point is defined in the nif, the entire contents of the nif are made children of the child connect point (so moving the connect point moves the entire contents of the nif).
 * If nothing is selected on import, the part is created at the origin and the child connect point is at the origin.
-* If a parent _is_ selected, the child connect point is created at the location and orientation of the parent connect point. Since everything else is parented to this point, that transforms the entire part to the location where it will be rendered in game.
+* If a parent connect point _is_ selected, the child connect point is created at the location and orientation of the parent connect point. Since everything else is parented to this point, that transforms the entire part to the location where it will be rendered in game.
 
 On export, the part is exported relative to its child connect point.
 
 So you can work with a weapon system by importing the parent, selecting a connect point, then importing the part that connects at that point. Repeat with all the parts you want to work with. You can then do whatever editing you like, and what you see will be what you get in game.
+
+If working from scratch, position and orient the parent connect point as you like, duplicate it, and rename the copy to be the child connect point. Create the custom properties to define the name. Optionally change the "empty" shape to be a sphere so you can distinguish it from the parent connect point at the same place. Now make it the parent of all the meshes for the part. Export as usual.
 
 To export a part, select the child connect point and all its children. To export the base, select everything that came in the base nif, including the parent connect points.
