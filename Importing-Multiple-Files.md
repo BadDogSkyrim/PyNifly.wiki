@@ -1,6 +1,6 @@
 Multiple nif files can be imported in a single operation. Just do multi-select in the File View chooser with shift-click or ctrl-click. There is some special handling when you do this:
 * If meshes are skinned, they will be imported under a single armature. If different nifs include different bones, they will be combined into one armature. 
-* If you're importing multiple nifs, and the meshes in one nif match the meshes in a prior nif (if the vert counts match), the new meshes will be imported as shape keys on the prior nif. 
+* If you're importing multiple nifs, and the meshes in one nif match the meshes in a prior nif (if the vert counts match), the new meshes will be imported as shape keys on the prior nif. If the files have the same base name but vary after an underscore, the shape keys will be created with names matching the underscore and what follows. This means an export will re-create the file names that were imported.
 * If you're importing multiple weapon parts with connect points, the connect points will be matched up so that parts (e.g. the barrel) are connected to the parent (the barrel connect point in the parent nif).
 
 This means you can import a whole body for Skyrim, both weights, in a single operation. Select all the files, import, and you'll get a single armature parented to all the body parts. Each body part will have _0 and _1 weights.
