@@ -26,6 +26,7 @@ The design philosophy is that everything should just work, by default. A round t
 * Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as empty nodes with the same parent/child relationships as in the nif.
 * Collisions, if they are a supported type, are imported as blender objects.
 * Weapon and armor connect points have [special handling](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points)
+* You can import multiple nif files in a single step, combining them sensibly on the import. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Importing-Multiple-Files).
 
 ### A note on positioning, scale, and transforms
 
