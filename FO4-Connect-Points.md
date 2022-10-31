@@ -11,7 +11,7 @@ In game the part will be rendered at the location and orientation of the connect
 
 On export, the part is exported relative to its child connect point.
 
-So you can work with a weapon system by importing the parent, selecting a connect point, then importing the part that connects at that point. Repeat with all the parts you want to work with. You can then do whatever editing you like, and what you see will be what you get in game.
+So you can work with a weapon system by importing the parent, selecting a connect point, then importing the part that connects at that point. Repeat with all the parts you want to work with. You can then do whatever editing you like, and what you see will be what you get in game. (You can also select all the weapon parts and import them in one step. The importer will do its best to connect everything up correctly.)
 
 If working from scratch, position and orient the parent connect point as you like, duplicate it, and rename the copy to be the child connect point. Create the custom properties to define the name. Optionally change the "empty" shape to be a sphere so you can distinguish it from the parent connect point at the same place. Now make it the parent of all the meshes for the part. Export as usual.
 
