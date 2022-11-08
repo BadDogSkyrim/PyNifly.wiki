@@ -1,5 +1,8 @@
 ```
-""" Remove unused vertex groups from shape """
+""" Remove unused vertex groups from shape 
+Useful when creating a full mesh from a half mesh. Mirror the mesh 
+then run this script to flip the vertex groups.
+"""
 
 import bpy
 import bmesh
