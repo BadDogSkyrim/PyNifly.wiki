@@ -9,8 +9,6 @@ Similarly, you can import an entire FO4 weapon by selecting the base receiver pl
 
 **Notes and Limitations**
 
-NOTE that some weapon parts (such as magazines) don't just use connect points to position themselves--they use node transforms as well. I haven't figured out how this works yet, so you're on your own for these.
-
 Importing a mesh as a shape key rather than as a separate object depends only on the vert count. If you are getting shapes merged when you don't want them to be, import them in two steps. 
 
 All meshes have to be in the same folder. I haven't yet figured out how to do more general selections in Blender, or how to select a folder so as to allow you to import a whole folder tree.
