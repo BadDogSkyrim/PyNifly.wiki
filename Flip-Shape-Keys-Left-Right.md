@@ -1,8 +1,7 @@
+```
 """ ShapeKeyFlipLR
 
-Change all shape keys ending in ".R" to ".L" and vice versa.
-
-Useful when working on a half model and making the mirror image for it.
+Change all shape keys ending in ".R" to ".L" and vice versa
 """
 
 import bpy
@@ -14,3 +13,4 @@ for name in keyblocks.keys():
     elif name[-2:] == '.R':
         keyblocks[name].name = name[:-2] + ".L"
 print('done')
+```
