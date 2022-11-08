@@ -1,3 +1,4 @@
+```
 """ Remove unused vertex groups from shape """
 
 import bpy
@@ -25,3 +26,4 @@ for g in unused_groups:
     if not g.startswith("FO4") and not g.startswith("SBP"):
         print(f"Deleting group '{g}'")
         obj.vertex_groups.remove(obj.vertex_groups[g])
+```
