@@ -10,7 +10,7 @@ You may need to close Blender *again* and re-open before the new version takes. 
 
 # Usage
 
-The design philosophy is that everything should just work, by default. A round trip (import nif -> export nif) should work and result in the same nif you started with. So there aren't very many switches and options yet. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
+The design philosophy is that everything should just work, by default. A round trip (import nif -> export nif) should work and result in the same nif you started with. So I've tried to limit switches and options. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
 
 ## Importing models
 
@@ -26,9 +26,11 @@ The design philosophy is that everything should just work, by default. A round t
 * Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as empty nodes with the same parent/child relationships as in the nif.
 * Collisions, if they are a supported type, are imported as blender objects.
 * Weapon and armor connect points have [special handling](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points)
-* You can import multiple nif files in a single step, combining them sensibly on the import. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Importing-Multiple-Files).
+* The system can import multiple nif files in a single step, combining them sensibly on the import. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Importing-Multiple-Files).
 
 ### A note on positioning, scale, and transforms
+
+Mostly, you don't have to care. The mesh you design in Blender will show up where you put it. If you skin it to an armature, it will show up relative to the armature where you see it in the view.
 
 **Body part meshes** are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
 
@@ -36,9 +38,9 @@ These parts will be positioned at the origin in Blender but the object will be g
 
 This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
 
-**Some nifs have bones in odd positions**, e.g. the DIMONIZED UNP female body. If you parent them to an existing skeleton on import, the shape will be offset from where it should be. Best to import them on their own, reposition the skeleton to the normal position, then parent the shape to your skeleton.
-
 **Some non-human skeletons have human bones** at positions that don't match the human position, e.g. Skyrim's draugr and FO4's supermutants. Import these with the "Create Bones" option _off_. If you want a full skeleton, import the beast's skeleton first, select it, then import the nif.
+
+[More details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Transforms-and-Positioning-the-Mesh).
 
 ### Importing tris
 
@@ -94,7 +96,8 @@ Shape key names tell the exporter what to do with them:
 * Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension. 
 * Keys that start with an asterisk '*' will be ignored.
 * When exporting to FO4, only shape keys with "Type##" in their name will be exported to the chargen file, where ## is a number. This is what the CK requires to use these morphs to change face shapes. 
-* If it's not FO4, any other keys will be exported to a chargen file named "<your nif file>_chargen.tri". 
+* If it's not FO4, any other keys will be exported to the chargen file.
+* Chargen files are named "<your nif file>chargen.tri" by default. You can choose an extension other that "chargen" on export.
 
 _Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together so you can fix them all up at once. Then export the head, and you'll automatically get the tri files that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
 
