@@ -40,6 +40,8 @@ This positioning is done with the object transform in Blender, visible on the *O
 
 **Some non-human skeletons have human bones** at positions that don't match the human position, e.g. Skyrim's draugr and FO4's supermutants. Import these with the "Create Bones" option _off_. If you want a full skeleton, import the beast's skeleton first, select it, then import the nif.
 
+**Some nifs have bones in the wrong position**, e.g. the facegen nifs for FO4. In NifSkope they show up on their side with parts of the neck pulled out of position. Import these by selecting a good armature and then importing the nif. Get the good armature from the skeleton file or from any nif with the bones in the correct position.
+
 [More details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Transforms-and-Positioning-the-Mesh).
 
 ### Importing tris
