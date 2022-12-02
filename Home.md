@@ -97,9 +97,8 @@ Shape key names tell the exporter what to do with them:
 * Keys that match known expression morphs for the game you're exporting to will be exported to a tri file named after your nif file.
 * Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension. 
 * Keys that start with an asterisk '*' will be ignored.
-* When exporting to FO4, only shape keys with "Type##" in their name will be exported to the chargen file, where ## is a number. This is what the CK requires to use these morphs to change face shapes. 
-* If it's not FO4, any other keys will be exported to the chargen file.
-* Chargen files are named "<your nif file>chargen.tri" by default. You can choose an extension other that "chargen" on export.
+* Any other keys will be exported to the chargen file.
+* Chargen files are named "<your nif file>chargen.tri" by default. You can choose an extension other than "chargen" on export.
 
 _Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together so you can fix them all up at once. Then export the head, and you'll automatically get the tri files that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
 
@@ -137,7 +136,7 @@ All of LE plus
 
 ### Fallout 4
 * Tri expression files work like Skyrim, The system will check for FO4's expressions to put in the tri.
-* FO4 chargen morphs must end with "Type<#>", where <#> is a number, in order to be picked up by the CK. Name your shape keys accordingly. 
+* Chargen tris: The system _doesn't_ know what they are, so any shape keys left over will be exported to a chargen tri. Shape keys starting with ">", "_", or "*" will not be exported to the chargen file.
 * _faceBones files can be exported with the main file in one step. Parent your mesh to the regular skeleton and weight it; parent it to the faceBones skeleton and do the faceBones weights. Select both skeletons and the mesh and export. You'll get both files, plus any tri files. 
 * BSClothExtraData nodes go with the nif, not any particular shape, so they have to be explicitly selected as part of the export.
 
