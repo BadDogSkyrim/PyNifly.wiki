@@ -98,7 +98,7 @@ Shape key names tell the exporter what to do with them:
 * Keys that start with ">" will be treated as Bodyslide morphs and that format will be used for the tri. You (probably) won't ever be exporting BS and regular tris from the same mesh. If you do, the BS tris will be given a "_bodyslide.tri" extension. 
 * Keys that start with an asterisk '*' will be ignored.
 * Any other keys will be exported to the chargen file.
-* Chargen files are named "<your nif file>chargen.tri" by default. You can choose an extension other than "chargen" on export.
+* Chargen files are named "(your nif file)chargen.tri" by default. You can choose an extension other than "chargen" on export.
 
 _Workflow_ -- When working with heads, it's convenient to have all the expression and chargen morphs loaded up together so you can fix them all up at once. Then export the head, and you'll automatically get the tri files that go with it. You don't have to worry about whether the tris will match the shape because they are always exported together.
 
