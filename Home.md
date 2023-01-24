@@ -17,13 +17,13 @@ The design philosophy is that everything should just work, by default. A round t
 * Use the "Nif file with Nifly" option on the import menu. 
 * Skyrim and FO4 nifs can be imported. 
 * FO4 facebone nifs import and export correctly.
-* Shaders and extra data nodes are imported. 
+* [Shaders](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. 
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. 
 * **_Bones will be added_** as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
-* _**Bones and their vertex groups will be renamed**_ to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name.
+* _**Bones and their vertex groups will be renamed**_ to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name. There's also an option to use PyNifly's naming scheme or NifTools' naming scheme.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
-* Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as empty nodes with the same parent/child relationships as in the nif.
+* Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as "Empty" nodes with the same parent/child relationships as in the nif.
 * Collisions, if they are a supported type, are imported as blender objects.
 * Weapon and armor connect points have [special handling](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points)
 * The system can import multiple nif files in a single step, combining them sensibly on the import. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Importing-Multiple-Files).
@@ -66,7 +66,7 @@ ExtraData nodes are imported into Blender "empty" objects. [More info here](http
 
 * **A whole nif is loaded in its own collection**. You organize the objects however you like in Blender, but you'll have to select all the right objects to export. Collections are convenient for keeping them together.
 
-* **If you're working on several body parts**, import them one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
+* **If you're working on several body parts**, import them by selecting them all at once, or do multiple imports one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
 
 * **If you're working with a head part**, import the base mesh then import .tri and chargen .tri with the base mesh selected. All the tris will get loaded onto the one mesh.
 
@@ -148,10 +148,10 @@ All of LE plus
 
 ## Exporting
 
-* A mesh object must be selected to be exported. If its parent is an armature, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file.
+* A mesh object must be selected to be exported. If it has an armature modifier, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file. In FO4, it may have multiple armature modifiers, one for the primary skeleton and one for facebones.
 * If any selected meshes have shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
 * Bones will be exported with the root as their parent by default. If you need the bone hierarchy exported, select "Preserve Bone Hierarchy" on the export dialog.
-* FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Select both skeletons to export both normal and facebones variants at once.
+* FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Both normal and facebones variants are exported at once.
 * Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature, or will default to whatever game you imported the mesh from.
 * If you import a nif, the shape will have a material and the shader will be set up to export correctly, so you'll have a working shader in the nif.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
