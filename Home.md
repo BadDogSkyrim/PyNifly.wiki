@@ -10,23 +10,29 @@ You may need to close Blender *again* and re-open before the new version takes. 
 
 # Usage
 
-The design philosophy is that everything should just work, by default. A round trip (import nif -> export nif) should work and result in the same nif you started with. So I've tried to limit switches and options. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
+The design philosophy is that everything should just work, with no extra steps. Reasonable defaults are applied if needed. A round trip (import nif -> export nif) should work and result in the same nif you started with. So I've tried to limit switches and options. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
 
 ## Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
 * Skyrim and FO4 nifs can be imported. 
 * FO4 facebone nifs import and export correctly.
-* [Shaders](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. 
+* [Shaders](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders), [collisions](https://github.com/BadDogSkyrim/PyNifly/wiki/Collisions) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. (No MOPP collisions yet.)
+* Shapes will be given a material and shader nodes approximating the definitions in the nif.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. 
-* **_Bones will be added_** as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
-* _**Bones and their vertex groups can be renamed**_ to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name. There's also an option to use PyNifly's naming scheme or NifTools' naming scheme.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
 * Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as "Empty" nodes with the same parent/child relationships as in the nif.
-* Collisions, if they are a supported type, are imported as blender objects.
-* Weapon and armor connect points have [special handling](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points)
+* Weapon and armor connect points have [special handling](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points).
 * The system can import multiple nif files in a single step, combining them sensibly on the import. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Importing-Multiple-Files).
+
+Options:
+
+* **Create bones**--Bones will be added as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
+* **Rename bones** and **Rename bones as per NifTools**--Renames bones and their vertex groups to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name. The second option uses NifTools' naming scheme. (Note these skeletons are not compatible with animation export. Re-parent to NifTools' skeleton before exporting an animation.)
+* **Import as shape keys**--By default, if an object is select and the object being imported has the same number of vertices, the new object will be imported as a shape key. If you don't want this behavior turn this option off or just deselect everything before import.
+* **Apply skin to mesh**--If the mesh is skinned, imports it skinned to a Blender armature. If you just want the mesh, turn this off.
+* **Reference skeleton**--For use with female and non-human bodies. Enter the filepath of the relevant skeleton here and it will be used to connect up the imported bones and extend them as needed. By default, the human male skeleton is used.
 
 ### A note on positioning, scale, and transforms
 
@@ -38,7 +44,7 @@ These parts will be positioned at the origin in Blender but the object will be g
 
 This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
 
-**Some non-human skeletons have human bones** at positions that don't match the human position, e.g. Skyrim's draugr and FO4's supermutants. Import these with the "Create Bones" option _off_. If you want a full skeleton, import the beast's skeleton first, select it, then import the nif.
+**Some non-human skeletons have human bones** at positions that don't match the human position, e.g. Skyrim's draugr and FO4's supermutants. Import these with a reference skeleton, or import the skeleton first and import the nif with it selected, or turn the "Create Bones" option _off_. 
 
 **Some nifs have bones in the wrong position**, e.g. the facegen nifs for FO4. In NifSkope they show up on their side with parts of the neck pulled out of position. Import these by selecting a good armature and then importing the nif. Get the good armature from the skeleton file or from any nif with the bones in the correct position.
 
@@ -143,18 +149,28 @@ All of LE plus
 ### Bodyslide
 * A Bodyslide tri file will be exported with the mesh if it has shape keys starting with ">", which marks a Bodyslide morph. The ">" will be stripped from the export. 
 * Bodyslide tri files can contain tris for multiple shapes. If you have multiple meshes selected, they will all go into the nif and all into the tri.
-* The nif will be written with a BODYTRI NiStringExtraData node so the morphs are available in game. There's a flag on the export panel to disable this feaure--if you're running the nif through Bodyslide, Bodyslide will write its own extra data.
+* The nif will be written with a BODYTRI NiStringExtraData node so the morphs are available in game. There's a flag on the export panel to disable this feature--if you're running the nif through Bodyslide, Bodyslide will write its own extra data.
 * The reference to the tri file stored in the nif is relative to the game root, not to the nif. So you need to export meshes that use bodytris to the same filetree the game uses. E.g. export a feet nif to "C:/mygamestuff/meshes/actors/character/character assets/newfeet.nif". The exporter will write a reference to "actors/character/character assets/newfeet.tri".
 
 ## Exporting
 
-* A mesh object must be selected to be exported. If it has an armature modifier, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file. In FO4, it may have multiple armature modifiers, one for the primary skeleton and one for facebones.
+* A mesh object must be selected to be exported. If it has an armature modifier, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file. In FO4, it may have two armature modifiers, one for the primary skeleton and one for facebones.
 * If any selected meshes have shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
-* Bones will be exported with the root as their parent by default. If you need the bone hierarchy exported, select "Preserve Bone Hierarchy" on the export dialog.
 * FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Both normal and facebones variants are exported at once.
 * Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature, or will default to whatever game you imported the mesh from.
-* If you import a nif, the shape will have a material and the shader will be set up to export correctly, so you'll have a working shader in the nif.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
+
+Options:
+
+* **Target Game**--The game to use. If there's an armature, the default will reflect the armature.
+* **Rename Bones** (per NifTools)--Rename the bones on export back to the game's names.
+* **Preserve Bone Hierarchy**--Bones will be exported with the root as their parent by default. Set this if you need the bone hierarchy exported.
+* **Export BODYTRI Extra Data**--Set this to create a reference to the tri file in the exported nif. BodySlide writes this reference itself, so it's not needed if you're creating a nif for BodySlide.
+* **Export Pose Position**--By default, the mesh is exported in rest position, with bones in rest position. Set this if you want the mesh to be posed in the nif file.
+* **Export Modifiers**--Exports the mesh with all modifiers applied.
+
+Problems on Export:
+
 * If a face is in multiple partitions/segments, on export its vertices will be added to a new group called `"*MULTIPLE_PARTITIONS*"`. This can cause a CTD, so fix them. You may need to triangularize faces on the border between partitions, because the triangularization process can confuse the issue.
 * If a face is in no partitions/segments, on export its vertices will be added to a new group called `"*NO_PARTITIONS*"`.
 * If the shape is skinned but some vertices are unweighted, they will be added to a new group called `"*UNWEIGHTED_VERTICES*"`.
