@@ -1,5 +1,6 @@
 Much of this info comes from https://wiki.beyondskyrim.org/wiki/Arcane_University:Mesh_Collisions; more of it came from Candoran2.
 
+Note the latest NifSkope will do some collision handling for you. See here: https://github.com/eckserah/nifskope_updated/releases and the video here: https://www.youtube.com/watch?v=ISRcNifg_R8
 # Skyrim
 
 Skyrim collisions are structured as a:
