@@ -15,7 +15,7 @@ The design philosophy is that everything should just work, with no extra steps. 
 ## Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
-* Skyrim and FO4 nifs can be imported. 
+* Handles Skyrim and Fallout nifs. Support for older Fallout games may be sketchy and require some manipulation in nifskope. Report any problems in the issues list. 
 * FO4 facebone nifs import and export correctly.
 * [Shaders](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders), [collisions](https://github.com/BadDogSkyrim/PyNifly/wiki/Collisions) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. (No MOPP collisions yet.)
 * Shapes will be given a material and shader nodes approximating the definitions in the nif.
