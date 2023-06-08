@@ -17,7 +17,7 @@ The design philosophy is that everything should just work, with no extra steps. 
 * Use the "Nif file with Nifly" option on the import menu. 
 * Handles Skyrim and Fallout nifs. Support for older Fallout games may be sketchy and require some manipulation in nifskope. Report any problems in the issues list. 
 * FO4 facebone nifs import and export correctly.
-* [Shaders](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders), [collisions](https://github.com/BadDogSkyrim/PyNifly/wiki/Collisions) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. (No MOPP collisions yet.)
+* [Shaders and texture files](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders), [collisions](https://github.com/BadDogSkyrim/PyNifly/wiki/Collisions) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. (No MOPP collisions yet.)
 * Shapes will be given a material and shader nodes approximating the definitions in the nif.
 * Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. 
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
@@ -59,7 +59,7 @@ This positioning is done with the object transform in Blender, visible on the *O
 
 ### Shaders
 
-Importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates corresponding blender shader nodes. Only diffuse, normal, specular, and subsurface textures are used by blender. On export, the Blender shader information is written to the nif as accurately as possible. Any texture slots not used by blender are stashed and written on export. [Details on how shaders are handled can be found here](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders).
+Importing a FO4, Skyrim, or Skyrim SE nif reads the shader and creates corresponding blender shader nodes. Only diffuse, normal, specular, and subsurface textures are used by blender. On export, the Blender shader information is written to the nif as accurately as possible. Any texture slots not used by blender are stashed and written on export. [Details on how texture files and shaders are handled can be found here](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders).
 
 ### Root Node
 There's some extra handling for the root node. See [here](https://github.com/BadDogSkyrim/PyNifly/wiki/Root-Nodes).
