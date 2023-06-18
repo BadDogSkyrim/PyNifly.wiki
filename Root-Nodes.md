@@ -6,6 +6,17 @@ When the root is a NiNode with the usual properties, it can be ignored both on i
 **Grouping nodes**
 * Some NiNodes seem to be created only to group shapes--e.g. the leeks in skyrim have several NiTriShapes under a node that is controlled by a collision object. Such nodes can be represented explicitly by creating an Empty object with the name "NiNode*". Children of that object will be exported as children of the corresponding NiNode.
 
+# Planned Changes
+
+I'm working on a new strategy for the root node. I've resisted creating an object to represent the root, but the truth is NOT having that object is kind of wonky. So instead:
+
+* An empty object is created to represent the nif's root node. All properties of the root node including flags and block type are stored with this object. Any scaling or change in orientation is also applied to this root object.
+* All other nodes and shapes are imported as children of this root object. If the root object has scaling or transforms, the rest of the objects pick it up for free.
+* On export, select the root object to export everything under it. This may be a useful way to export different subsets of Blender objects from a scene. This also lets you set the block type and flags for the export.
+* You can still select a set of objects, or an armature, and export that. You'll get default values for the root node.
+
+# Technical Stuff
+
 ### RootFlags
     HIDDEN = 1
     SELECTIVE_UPDATE = 1 << 1
