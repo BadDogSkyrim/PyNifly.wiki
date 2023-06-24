@@ -15,22 +15,24 @@ The design philosophy is that everything should just work, with no extra steps. 
 ## Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
-* Handles Skyrim and Fallout nifs. Support for older Fallout games may be sketchy and require some manipulation in nifskope. Report any problems in the issues list. 
-* FO4 facebone nifs import and export correctly.
-* [Shaders and texture files](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders), [collisions](https://github.com/BadDogSkyrim/PyNifly/wiki/Collisions) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. (No MOPP collisions yet.)
+* "Use Blender orientation" will scale the nif down to Blender units and orient it so you're facing the front. Handy, not necessary.
 * Shapes will be given a material and shader nodes approximating the definitions in the nif.
-* Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. 
+* The nif's root node is represented as a Blender empty object. The nif contents are children of that node. Any other grouping nodes in the nif will also be represented as empties.
+* Handles Skyrim and Fallout nifs. Support for older Fallout games may be sketchy and require some manipulation in nifskope. Report any problems in the issues. 
+* [Shaders and texture files](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders), [collisions](https://github.com/BadDogSkyrim/PyNifly/wiki/Collisions) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. (No MOPP collisions yet.)
+* Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. If you want a full armature, import the skeleton first.
+* Non-humans have their own skeletons. Either don't use the "Rename bones" and "Create bones" options, or import their skeletons first, or use the "Reference skeleton" option to point the importer at the right skeleton.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
-* Some nifs have extra NiNodes that are used for grouping. These nodes will be imported as "Empty" nodes with the same parent/child relationships as in the nif.
 * Weapon and armor connect points have [special handling](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points).
 * The system can import multiple nif files in a single step, combining them sensibly on the import. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Importing-Multiple-Files).
 
 Options:
 
 * **Create bones**--Bones will be added as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
+* **User Blender orientation**--Scale the nif down by 10 and rotate 180 to suit Blender's defaults.
 * **Rename bones** and **Rename bones as per NifTools**--Renames bones and their vertex groups to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name. The second option uses NifTools' naming scheme. (Note these skeletons are not compatible with animation export. Re-parent to NifTools' skeleton before exporting an animation.)
-* **Import as shape keys**--By default, if an object is select and the object being imported has the same number of vertices, the new object will be imported as a shape key. If you don't want this behavior turn this option off or just deselect everything before import.
+* **Import as shape keys**--By default, if an object is selected and the object being imported has the same number of vertices, the new object will be imported as a shape key. If you don't want this behavior turn this option off or just deselect everything before import.
 * **Apply skin to mesh**--If the mesh is skinned, imports it skinned to a Blender armature. If you just want the mesh, turn this off.
 * **Reference skeleton**--For use with female and non-human bodies. Enter the filepath of the relevant skeleton here and it will be used to connect up the imported bones and extend them as needed. By default, the human male skeleton is used.
 
