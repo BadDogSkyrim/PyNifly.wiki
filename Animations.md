@@ -1,12 +1,28 @@
-Animations a work in progress. This page contains notes on what we need to do to support them properly.
+Animations are a work in progress. Currently import is supported, not export. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
 
 # Import
 
+* Animations can be imported as part of animated clutter (Skyrim) or as standalone KF files. KF files can be generated from HKX files using hkxcmd. Eventually we will import HKX files directly.
+
 * Each animation in the nif is loaded as an action in Blender. Actions are flagged as assets so they can be accessed through the asset browser, and are given the "fake user" flag so they are stored with the file.
 
-* Blender's fps setting controls how many frames you get in the resulting animation. If the animation runs 10 seconds and you have the default 24 fps, you'll get 240 frames. 
+* Blender's FPSsetting controls how many frames you get in the resulting animation. If the animation runs 10 seconds and you have the default 24 FPS, you'll get 240 frames. I recommend increasing the FPS to 60 or so for smoother animations. Do this before importing.
 
-* Animated clutter often has the animation on a node which is the parent of the mesh, sometimes of several meshes. These will be empties in your import.
+* Animated clutter often has the animation on a node which is the parent of the TriShape mesh. Sometimes it's the parent of several meshes. These will be empties in your import, the animation will be attached to them, and they'll move all their children together.
+
+* Importing a KF file requires you to have an armature selected. This might come from importing the skeleton directly or from importing a skinned nif. Any bones referenced by the animation that aren't in your armature will be ignored. So you'll lose that information if, in the future, you export that animation. Know what you're doing.
+
+* You can, for example, import a body, select the armature, and import an animation. The body will be animated with the armature. Or you can import a skeleton, import an animation, then import a body with the armature selected. You'll get the same result but with a full skeleton.
+
+* Text annotations are not yet supported, but support for them is planned. 
+
+# Export
+
+Work in progress.
+
+# Skeleton files
+
+There are HKX skeleton files, which need to be generated if you want to add auxbones for your animation. pyNifly currently supports generating these files (as XML files). Go into pose mode, select the bones of your armature that you want to include, and export "Skeleton file (XML)". This will generate an XML file which you can put through hkxcmd to make the HKX file. 
 
 # Animation Structure
 
@@ -16,43 +32,34 @@ Notes on how animations are structured in the nif. You should not need this info
 
 These are objects like chests that have animations that can be triggered by the game, but which are not skinned.
 
-* Top-level block is NiControllerManager. The importer supports one such block, under the root.
+* The root has a controller, a _NiControllerManager_. But the Controller Manager doesn't control anything directly, not even the root. Instead it parents one or more Controller Sequences.
 
-* NiControllerManager parents one or more named NiControllerSequence blocks. These are the individual animations. The name allows them to be triggered by the game (I assume).
+* _NiControllerSequence_ blocks are the individual animations. The name allows them to be triggered by the game (I assume)--e.g. the chest has one named "Open" and another "Close".
 
-* NiControllerSequence contains one or more Controlled Block structures. Each defines the block that is controlled, which is node in the nif and references an interpolator and a controller.
+* _NiControllerSequence_ contains one or more Controlled Block structures. Each defines the node that is controlled and references an interpolator and a controller.
 
 * The interpolator can be a NiTransformInterpolator, which just holds a NiTransformData block.
 
 * The NiTransformData block does the real work of animating one node. Animations consist of what Blender calls curves, the path any property of the node takes through time. For these animations, that's translation, rotation, and scale. 
 
-### Skinned objects
+## KF Files
+
+* KF files give us a way to support in-game animations. When complete, the flow will be: 
+
+* Import: HKX -> KF + XML; KF + XML -> Blender. The XML captures text annotations that get lost in the KF format.
+
+* Export: Blender -> KF -> XML; extend the XML with annotations; XML -> HKX. 
+
+* KF files have a _NiControllerSequence_ as the root node. That has a Controlled Block for every bone that gets animated.
 
 ***
 
-Necessary files to create# 
+Necessary files to create for full animation support:
 
-**Project file**: XML -> HKX
+**Project file**: XML -> HKX. pyNifly won't do this--there are other tools.
 
-**Character file**: XML -> HKX
+**Character file**: XML -> HKX. pyNifly won't do.
 
-**Behavior file**: XML -> HKX
+**Behavior file**: XML -> HKX. PyNifly won't do.
 
-**Skeleton file**: HKX. How to create?
-* Anton has a way of exporting the skeleton associated with an animation, but it’s not clear he produces a skeleton.hkx file—maybe it’s just the necessary bones in a nif file.
-* SesamePaste has a way of exporting the skeleton file from 3DS. This is what allows creating auxbones.
-
-**Animation files**: KF -> HKX 
-- Create using hkxcmd.exe. Requires an HKX skeleton file. 
-- Anton has a text format and converter for creating the KF file; or export directly from Blender. NifTools does this; Nifly has some code for this.
-- Resulting animation files are for LE and have to be converted for SE. (Why? Thought this was not necessary.)
-
-All XML files can be created by hand in a text editor and then converted using hkxcmd.exe. _Idea:_ Use Excel or something to make creating the XML easier, with a little VB code.
-
-Everyone seems to generate HKX animation files from KF files. Looks like creating HKX files directly is not a thing. KF files seem to be NIF files with limited information. Anton's text file has bone names in it but the KF file does not, that I can tell. Dafuq?
-
-## Project steps
-1. Check out what DocClox was doing and see if anything can be scavenged from that.
-1. Look at Anton's flying mod. Those wings are getting animated somehow. Looks like BGED does _not_ specify "controls base skeleton" and the fairy wings do include a skeleton.hkx file. So it looks like he's using the auxbones system. Question is did he produce the skeleton with his tools or use 3DS.
-1. Generate KF files directly from Blender. Optionally run _hkxcmd_ automatically, or let the user do it.
-1. Figure out how to export part of an armature as a hkx skeleton. What's in this file? Nothing but hkxcmd and 3DS seem to write hkx files directly, so this may be irreproducible magic, unless we can find out what the 3DS exporter is doing.
+**Skeleton file**: XML -> HKX. pyNifly now supports generating the XML.
