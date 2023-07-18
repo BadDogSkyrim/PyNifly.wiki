@@ -1,24 +1,28 @@
-Animations are a work in progress. Currently import is supported, not export. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
+Animations support is complete, though additional features and extensions can be expected. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
 
 # Import
 
-* Animations can be imported as part of animated clutter (Skyrim) or as standalone KF files. KF files can be generated from HKX files using hkxcmd. Eventually we will import HKX files directly.
+* Animations can be imported as part of animated clutter (Skyrim), as standalone KF files, or as HKX files. 
+
+* Animation files need an armature for import. Import the skeleton first, typically with "Create Bones" off and "Use Blender Orientation" and "Rename Bones" on. Import any body parts you like. Then, with the skeleton selected, import the animation. Any bones that are affected by the animation but not in your armature will be ignored, so check the console. The animation will be fine but if you export it those bones will be missing and that may be a problem.
+
+* Animation files also need an HKX skeleton for import, because the animation file itself has no skeleton information. Provide the skeleton.hkx file for people, or the equivalent for other types of actors. (In the future we may obviate this step.)
 
 * Each animation in the nif is loaded as an action in Blender. Actions are flagged as assets so they can be accessed through the asset browser, and are given the "fake user" flag so they are stored with the file.
 
-* Blender's FPSsetting controls how many frames you get in the resulting animation. If the animation runs 10 seconds and you have the default 24 FPS, you'll get 240 frames. I recommend increasing the FPS to 60 or so for smoother animations. Do this before importing.
+* Blender's FPS setting controls how many frames you get in the resulting animation. If the animation runs 10 seconds and you have the default 24 FPS, you'll get 240 frames. I recommend increasing the FPS to 60 or so for smoother animations. Do this before importing.
 
 * Animated clutter often has the animation on a node which is the parent of the TriShape mesh. Sometimes it's the parent of several meshes. These will be empties in your import, the animation will be attached to them, and they'll move all their children together.
 
-* Importing a KF file requires you to have an armature selected. This might come from importing the skeleton directly or from importing a skinned nif. Any bones referenced by the animation that aren't in your armature will be ignored. So you'll lose that information if, in the future, you export that animation. Know what you're doing.
+* You can, for example, import a body, select the armature, and import an animation. The body will be animated with the armature. Or you can import a skeleton, import a body with the armature selected, then import an animation. You'll get the same result but with a full skeleton.
 
-* You can, for example, import a body, select the armature, and import an animation. The body will be animated with the armature. Or you can import a skeleton, import an animation, then import a body with the armature selected. You'll get the same result but with a full skeleton.
-
-* Text annotations are not yet supported, but support for them is planned. 
+* Text annotations appear as markers. Markers are associated with the Scene, not with the Action, so you'll need different scenes or just different files to handle animations with different annotations.
 
 # Export
 
-Work in progress.
+* Select the animated armature and export. You may need to provide a skeleton.hkx file, but if you imported to this armature the skeleton file you used will be remembered.
+
+* The animation will be exported at 30 fps by default. You can change the number if you like. You can probably blow up the system that way.
 
 # Skeleton files
 
@@ -38,17 +42,19 @@ These are objects like chests that have animations that can be triggered by the 
 
 * _NiControllerSequence_ contains one or more Controlled Block structures. Each defines the node that is controlled and references an interpolator and a controller.
 
-* The interpolator can be a NiTransformInterpolator, which just holds a NiTransformData block.
+* The interpolator can be a _NiTransformInterpolator_, which just holds a NiTransformData block.
 
-* The NiTransformData block does the real work of animating one node. Animations consist of what Blender calls curves, the path any property of the node takes through time. For these animations, that's translation, rotation, and scale. 
+* The _NiTransformData _block does the real work of animating one node. Animations consist of what Blender calls curves, the path any property of the node takes through time. For these animations, that's translation, rotation, and scale. 
 
-## KF Files
+## HKX Animation Files
 
-* KF files give us a way to support in-game animations. When complete, the flow will be: 
+Animations are handled through KF files (which are just a type of nif file). HKXCMD is used to transform between HKX and KF format. HKXCMD is also used to go between HKX and XML files, which lets us add information to the animation that KF doesn't support. None of this is directly visible, though you'll see notifications in the console showing the names of generated temporary files.
+
+The flow is:
 
 * Import: HKX -> KF + XML; KF + XML -> Blender. The XML captures text annotations that get lost in the KF format.
 
-* Export: Blender -> KF -> XML; extend the XML with annotations; XML -> HKX. 
+* Export: Blender -> KF -> HKX -> XML; extend the XML with annotations; XML -> HKX. 
 
 * KF files have a _NiControllerSequence_ as the root node. That has a Controlled Block for every bone that gets animated.
 
