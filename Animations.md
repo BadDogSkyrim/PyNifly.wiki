@@ -1,5 +1,7 @@
 Animations support is complete, though additional features and extensions can be expected. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
 
+Video tutorial covering basic functionality [here](https://youtu.be/OFuoH80JOIY?si=PmT9vg-eu_5FiISF).
+
 # Import
 
 * Animations can be imported as part of animated clutter (Skyrim), as standalone KF files, or as HKX files. 
