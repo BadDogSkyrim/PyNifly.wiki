@@ -1,4 +1,4 @@
-Animations support is complete **for Skyrim LE only**, though additional features and extensions can be expected. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
+Animations support is complete **_for Skyrim LE only_**, though additional features and extensions can be expected. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
 
 Video tutorial covering basic functionality [here](https://youtu.be/OFuoH80JOIY?si=PmT9vg-eu_5FiISF).
 
