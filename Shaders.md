@@ -6,6 +6,10 @@ PyNifly will import and export shaders. On import, we do our best to duplicate t
 
 * Second, it looks in the nif's own file tree. If the nif is under a "meshes" directory, it will look for a "textures" directory at that same level and use that as the base for the relative path. Again, PNGs are chosen in preference to DDS files. This is useful if you're just working on nifs in the game directory.
 
+**Materials files**: Fallout4 keeps most shader properties in a separate materials file, under the top-level "Materials" folder. On import, pyNifly reads this file and uses its settings to override settings from the nif. The file must be in the same file tree as the nif--so the importer climbs the nif path to the "Meshes" folder, finds a sibling "Materials" folder, and uses that as the base for the materials file path.
+
+On export, the shader node in the nif is written. There is no materials file export.
+
 **The exporter** will look at the Blender shader node tree and Blender attributes and set the values in the output nif accordingly. If you change the shader nodes or property values, the output will change (and it's not hard to confuse the exporter completely). So be careful what you do. If things aren't behaving as you expect, import a good nif and copy the material the importer created.
 
 Shaders use flags and magic values. These will be translated into text by the importer, and back again by the exporter. See below for the possible values. For flags, where more than one may be set, the values will be separated by " | ", e.g. "SPECULAR | SKINNED | ZBUFFER_TEST".
