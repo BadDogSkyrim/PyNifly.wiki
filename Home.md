@@ -72,7 +72,7 @@ ExtraData nodes are imported into Blender "empty" objects. [More info here](http
 
 ## Working in Blender
 
-* **A whole nif is loaded in its own collection**. You organize the objects however you like in Blender, but you'll have to select all the right objects to export. Collections are convenient for keeping them together.
+* **A whole nif is loaded under a top-level object** in the current collection. You organize the objects however you like in Blender. You can export by selecting individual parts or the top-level root object. 
 
 * **If you're working on several body parts**, import them by selecting them all at once, or do multiple imports one after another, selecting the skeleton before each import. You'll end up with a single, complete skeleton with all the meshes rigged to it, ready for modeling or posing.
 
@@ -90,7 +90,7 @@ ExtraData nodes are imported into Blender "empty" objects. [More info here](http
 
 * **To change a model to another game**, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, weight paint, and add game-specific partitions as vertex groups.
 
-* **It's fine to work with quads** and without splitting the mesh along UV seams. That's taken care of during export.
+* **It's fine to work with quads** and without splitting the mesh along UV seams. That's taken care of during export. You may want to control how the triangularization happens though, e.g. for quads along partition boundaries. 
 
 * **Nif files only allow 4 weight groups per vertex**. If you have more, the lowest weights will get trimmed. If you want to see in Blender exactly what you'll export, use Blender's tool to limit the weight groups per vertex to 4.
 
@@ -114,7 +114,7 @@ Since the expressions are triggered by the game, it's reasonable to limit that t
 
 ### Partitions and Segments
 
-If you need to create partitions or segments, create vertex groups named appropriately--either the "SBP" names or the FO4 subsegment names. Assign faces to the groups and they will be exported. Note every face should be assigned to some such group, if any are assigned. Note vertices at the boundary between partitions will belong to both.  
+If you need to create [partitions](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions) or [segments](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments), create vertex groups named appropriately--either the "SBP" names or the FO4 subsegment names. Assign faces to the groups and they will be exported. Note every face should be assigned to some such group, if any are assigned. Note vertices at the boundary between partitions will belong to both.  
 
 FO4 segments depend on an external .ssf file. If you import a shape, edit it, and export again it will write out that filename into the nif. If you need to use a different file, set the filepath in a "FO4_SEGMENT_FILE" property on the Blender object.
 
