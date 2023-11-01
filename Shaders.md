@@ -14,7 +14,7 @@ On export, the shader node in the nif is written. There is no materials file exp
 
 Shaders use flags and magic values. These will be translated into text by the importer, and back again by the exporter. See below for the possible values. For flags, where more than one may be set, the values will be separated by " | ", e.g. "SPECULAR | SKINNED | ZBUFFER_TEST".
 
-BSLightingShaderProperty and BSEffectShaderProperty nodes are both supported. The first is general use; the second is used by FO4 for glass in eyeglasses and helmet visors.  
+BSLightingShaderProperty, BSEffectShaderProperty, and BSShaderPPLightingProperty nodes are supported. The first is general use; the second is used by FO4 for glass in eyeglasses and helmet visors.  
 
 ## BSLightingShaderProperty 
 For BSLightingShaderProperty nodes the properties are used as follows:
