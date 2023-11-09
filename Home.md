@@ -34,6 +34,7 @@ Options:
 * **Rename bones** and **Rename bones as per NifTools**--Renames bones and their vertex groups to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name. The second option uses NifTools' naming scheme. (Note these skeletons are not compatible with animation export. Re-parent to NifTools' skeleton before exporting an animation.) If you're using pyNifly's animation support, you can use this option and the animation will work anyway.
 * **Import as shape keys**--By default, if an object is selected and the object being imported has the same number of vertices, the new object will be imported as a shape key. If you don't want this behavior turn this option off or just deselect everything before import.
 * **Apply skin to mesh**--If the mesh is skinned, imports it skinned to a Blender armature. If you just want the mesh, turn this off.
+* **Create armature from pose position**--Create the Blender armature to match the bone pose position in the nif--what you see if you use the "Show Nodes" setting in NifSkope. Turn this OFF if your nif is posed, or if the bone NiNodes are in a hierarchy.
 * **Reference skeleton**--For use with female and non-human bodies. Enter the filepath of the relevant skeleton here and it will be used to connect up the imported bones and extend them as needed. By default, the human male skeleton is used.
 
 ### A note on positioning, scale, and transforms
