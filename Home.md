@@ -20,7 +20,7 @@ The design philosophy is that everything should just work, with no extra steps. 
 * The nif's root node is represented as a Blender empty object. The nif contents are children of that node. Any other grouping nodes in the nif will also be represented as empties.
 * Handles Skyrim and Fallout nifs. Support for older Fallout games may be sketchy and require some manipulation in nifskope. Report any problems in the issues. 
 * [Shaders and texture files](https://github.com/BadDogSkyrim/PyNifly/wiki/Shaders), [collisions](https://github.com/BadDogSkyrim/PyNifly/wiki/Collisions) and [extra data nodes](https://github.com/BadDogSkyrim/PyNifly/wiki/Extra-Data-Nodes) are imported. (No MOPP collisions yet.)
-* Bones will be imported, assembled into an armature, and the mesh will be parented to that armature. If you select an armature first, then import, the new bones will be added to the existing armature and the mesh will be parented into it. If you want a full armature, import the skeleton first.
+* Bones will be imported and assembled into an armature. The mesh will be given an armature modifier for that armature. If you select an armature first, then import, the new bones will be added to the existing armature. If you want a full armature, import the skeleton first.
 * Non-humans have their own skeletons. Either don't use the "Rename bones" and "Create bones" options, or import their skeletons first, or use the "Reference skeleton" option to point the importer at the right skeleton.
 * Skyrim-style partitions will be represented as vertex groups and given [names as you'd see with nifskope](https://github.com/BadDogSkyrim/PyNifly/wiki/Skyrim-Partitions). 
 * FO4-style subsegments will be represented as vertex groups and given [names that represent the segmentation](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Segments-and-Subsegments). Read that section if you're dealing with FO4 segmentation because it's special. Very special.
@@ -85,11 +85,11 @@ ExtraData nodes are imported into Blender "empty" objects. [More info here](http
 
 * **Extra data** and other additional nodes are represented as additional objects in Blender. To export, you need to select everything that should go into the nif. Collections can be useful for keeping all parts of a nif together.
 
-* **Skinned models** are parented to whatever part of the skeleton is included in the nif, plus (optionally) bones all the way up to the root. You can hide the armature but don't delete it because you'll need it for export.
+* **Skinned models** bring in whatever part of the skeleton is included in the nif, plus (optionally) bones all the way up to the root. You can hide the armature but don't delete it because you'll need it for export.
 
 * **Humanoid bones are renamed** (optionally) to follow Blender's conventions, with '.L' and '.R' marking left- and right-side bones. This makes mirror operations work conveniently. Bones will be named back to the game conventions on export.
 
-* **To change a model to another game**, un-parent from the armature, clear the vertex groups, re-parent to the target game's armature, weight paint, and add game-specific partitions as vertex groups.
+* **To change a model to another game**, remove the armature modifier, clear the vertex groups, add a modifier for the target game's armature, weight paint, and add game-specific partitions as vertex groups.
 
 * **It's fine to work with quads** and without splitting the mesh along UV seams. That's taken care of during export. You may want to control how the triangularization happens though, e.g. for quads along partition boundaries. 
 
@@ -146,8 +146,8 @@ All of LE plus
 ### Fallout 4
 * Tri expression files work like Skyrim, The system will check for FO4's expressions to put in the tri.
 * Chargen tris: The system _doesn't_ know what they are, so any shape keys left over will be exported to a chargen tri. Shape keys starting with ">", "_", or "*" will not be exported to the chargen file.
-* _faceBones files can be exported with the main file in one step. Parent your mesh to the regular skeleton and weight it; parent it to the faceBones skeleton and do the faceBones weights. Select both skeletons and the mesh and export. You'll get both files, plus any tri files. 
-* BSClothExtraData nodes go with the nif, not any particular shape, so they have to be explicitly selected as part of the export.
+* _faceBones files can be exported with the main file in one step. Assign an armature modifier to the regular armature and weight your model; add a modifier for the faceBones armature and do the faceBones weights (you can have both at once). Select the mesh and export. You'll get both files, plus any tri files. 
+* BSClothExtraData nodes go with the nif, not any particular shape, so they have to be explicitly selected as part of the export, or select the parent root node EMPTY.
 
 ### Bodyslide
 * A Bodyslide tri file will be exported with the mesh if it has shape keys starting with ">", which marks a Bodyslide morph. The ">" will be stripped from the export. 
@@ -159,7 +159,7 @@ All of LE plus
 
 * A mesh object must be selected to be exported. If it has an armature modifier, it will be skinned to that armature. Multiple meshes may be selected; they are all exported to the same file. In FO4, it may have two armature modifiers, one for the primary skeleton and one for facebones.
 * If any selected meshes have shape keys with names staring with an underscore (e.g. "_0" or "_1") multiple nif files will be created, one for each such shape key.
-* FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to these armatures in addition to their parent armature. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Both normal and facebones variants are exported at once.
+* FO4 ONLY: If any armatures are selected, they'll be checked to see if they are the vanilla FO4 skeleton or a faceBones skeleton. Selected meshes will be exported skinned to all armatures there's a modifier for. A mesh that is skinned to a faceBones armature will get the "_faceBones" suffix to its filename. Both normal and facebones variants are exported at once.
 * Remember to select your target game! The system will try to guess and give you a sensible default if you have an armature, or will default to whatever game you imported the mesh from.
 * If you are exporting to Skyrim SE and your Blender object has expression morphs, then the exporter will create a head part with a BSDynamicTriShape node. Otherwise you get the BSTriShape, and it won't be morphable with that system. (Currently the exporter doesn't check for chargen morphs, which is a missing. Make sure you have at least one expression morph shape key, even if it doesn't do anything. You don't have to use the resulting tri file.)
 
