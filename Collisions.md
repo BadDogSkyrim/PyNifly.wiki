@@ -19,7 +19,7 @@ The collision shape can be one of a number of types--see below for supported col
 
 Collision measurements are in Havoc units, which are meters. Skyrim units are 1/64 of a yard. So the havoc units will be much smaller than you expect. The collision shape does the translation so it reflects the actual collision, but any properties such as the radius are not converted.
 
-Since collisions are meant to cover the actual mesh, they are imported as translucent blue shapes so you can tell them apart. Use "Object" color in "Viewport Shading" to see the effect.
+Since collisions are meant to cover the actual mesh, they are imported as wireframes.
 
 # In Blender
 ## Collision Target
