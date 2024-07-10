@@ -184,6 +184,12 @@ Note that Nif files only support scale factors that are the same in every direct
 
 You'll get a notification of problems when they occur, but the details will be in the console window. Open that up anytime you're not sure what's going on.
 
+## Other languages
+
+If your computer is set up in a language that doesn't use the Roman character set, there may be problems. Do this:
+* Go to Preferences/Interface/Translation
+* Under "Affect" turn OFF "New Data"
+
 # Structure
 
 * **nifly layer**: Does the heavy lifting. It's the part of OS/BS that reads and writes nifs and was recently separated out into its own library. All credit goes to Ousnius and the BS team for this part. Any bugs are probably mine.
