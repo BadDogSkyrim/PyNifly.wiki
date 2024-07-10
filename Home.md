@@ -1,6 +1,6 @@
 # Installation
 
-The latest version of the addon is available under "releases"--find and download "io_scene_nifly.zip". Install like any other Blender addon. Works with V2.9+ and V3 of Blender, but I only do complete testing on V3, so beware.
+The latest version of the addon is available under "releases"--find and download "io_scene_nifly.zip". Install like any other Blender addon. Works with V3 and V4 of Blender, but I only do complete testing on V4, so beware.
 
 ## Upgrading
 
