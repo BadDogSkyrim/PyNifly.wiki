@@ -135,6 +135,8 @@ Created on export when the shape uses transparency.
     SOFT_EFFECT = 1 << 30
     ZBUFFER_TEST = 1 << 31
 
+Note FACEGEN_RGB_TINT on Skyrim is the same as SKIN_TINT on FO4.
+
 ### ShaderFlags2
     ZBUFFER_WRITE = 1
     LOD_LANDSCAPE = 1 << 1
