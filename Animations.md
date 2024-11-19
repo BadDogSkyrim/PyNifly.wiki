@@ -1,10 +1,10 @@
-Animations support is complete **_for Skyrim LE only_**, though additional features and extensions can be expected. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
+Support for animation HKX files is complete **_for Skyrim LE only_**, though additional features and extensions can be expected. It would be very helpful to me if folks would import animations they work with and let me know if their are problems.
+
+Animations embedded in the nifs work for all examples I've found.
 
 Video tutorial covering basic functionality [here](https://youtu.be/OFuoH80JOIY?si=PmT9vg-eu_5FiISF).
 
 # Import
-
-Animations can be imported as part of animated clutter (Skyrim), as standalone KF files, or as HKX files. 
 
 ### Animations in nif files
 
@@ -12,9 +12,13 @@ Some nifs are animated: chests and doors that open and close, flags that wave, a
 
 * An animation in the nif may have to be represented as multiple Actions in Blender, because they affect different things. Each Action is attached to the Blender object it affects. 
 
-* There may be multiple named animations in the nif ("open"/"close"). Each animation can affect multiple objects and may require multiple Blender Actions.
+* There may be multiple named animations in the nif ("open"/"close"). Each animation can affect multiple objects and may require multiple Blender Actions, but only one can be active at a time. That one must have all its Actions linked to the right Blender objects.
 
-* Actions implementing a named animation are marked as assets and given the "fake user" flag so you can find them later and so they won't dissappear. The asset name follows the form "ANIM|nnn|ttt", where "nnn" is the name of the animation and "ttt" is the name of the target of the animation.
+* Actions implementing a named animation are marked as assets and given the "fake user" flag so you can find them later and so they won't disappear. The asset name follows the form "ANIM|nnn|ttt|xxx", where "nnn" is the name of the animation and "ttt" is the name of the target of the animation.
+
+* To make a specific named animation active, hit F3 and "Apply Animation". You'll get a list of recognized named animation in the current Blender file. Pick one and its actions will be assigned as necessary to implement the animation. 
+
+* On export, ALL animations in the file will be exported, whether active or not, if they affect any object being exported.
 
 * Animated clutter often has the animation on a node which is the parent of the TriShape mesh. Sometimes it's the parent of several meshes. These will be empties in your import, the animation will be attached to them, and they'll move all their children together.
 
