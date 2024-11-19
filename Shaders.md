@@ -10,6 +10,8 @@ PyNifly will import and export shaders. On import, we do our best to duplicate t
 
 On export, the shader node in the nif is written. There is no materials file export.
 
+**The importer** uses group nodes in the shader to implement the nif shader properties. Input values to the nodes match the values in the nif. Alpha property nodes have their own shader node in Blender, with input values that behave like the ones in the nif.
+
 **The exporter** will look at the Blender shader node tree and Blender attributes and set the values in the output nif accordingly. If you change the shader nodes or property values, the output will change (and it's not hard to confuse the exporter completely). So be careful what you do. If things aren't behaving as you expect, import a good nif and copy the material the importer created.
 
 Shaders use flags and magic values. These will be translated into text by the importer, and back again by the exporter. See below for the possible values. For flags, where more than one may be set, the values will be separated by " | ", e.g. "SPECULAR | SKINNED | ZBUFFER_TEST".
@@ -58,11 +60,6 @@ For BSLightingShaderProperty nodes the properties are used as follows:
     Emissive_Mult
     Soft_Falloff_Depth
     Env_Map_Scale
-
-## NiAlphaProperty Node
-Created on export when the shape uses transparency.
-* **flags** -- Low bit ("Enable Blending" in nifskope) sets the Blender "Blend Mode" to "Alpha Clip" or "Alpha Blend" and on export is set to the Blender value.
-* **threshold** -- Sets the "clip threshold" in Blender (Settings tab on the material) and on export is set to the Blender value. 
 
 ## Texture paths
 * Texture paths are relative to their parent nif, if possible. They are absolute paths in Blender, but truncated to the "textures" folder on export.
