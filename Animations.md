@@ -6,41 +6,47 @@ Video tutorial covering basic functionality [here](https://youtu.be/OFuoH80JOIY?
 
 # Import
 
-### Animations in nif files
+## Animations in nif files
 
 Some nifs are animated: chests and doors that open and close, flags that wave, and so forth. These animations are embedded in the nif file with the mesh. 
 
-* An animation in the nif may have to be represented as multiple Actions in Blender, because they affect different things. Each Action is attached to the Blender object it affects. 
+* An animation in the nif is represented as a single Action in Blender with Action Slots for each element. There may be fewer Action Slots in Blender than Controlled Blocks in the nif because an Action Slot can affect multiple properties through different fcurves. 
 
-* There may be multiple named animations in the nif ("open"/"close"). Each animation can affect multiple objects and may require multiple Blender Actions, but only one can be active at a time. That one must have all its Actions linked to the right Blender objects.
+* There may be multiple named animations in the nif ("open"/"close" on a chest, for example). Each animation can affect multiple objects, for example the Dwemer chest which has multiple gears and levers. There will only be one Action but in order to see it work (to switch from "open" to "close" animations), you have to set the action and the slot correctly on every affected element.
 
-* Actions implementing a named animation are marked as assets and given the "fake user" flag so you can find them later and so they won't disappear. The asset name follows the form "ANIM|nnn|ttt|xxx", where "nnn" is the name of the animation and "ttt" is the name of the target of the animation.
+* To make it easier to apply an animation, there's a routine to help. F3 -> "Apply Nif Animation" -> Choose the one you want.
 
-* To make a specific named animation active, hit F3 and "Apply Animation". You'll get a list of recognized named animation in the current Blender file. Pick one and its actions will be assigned as necessary to implement the animation. 
-
-* On export, ALL animations in the file will be exported, whether active or not, if they affect any object being exported.
+* Actions implementing a named animation are marked as assets and given the "fake user" flag so you can find them later and so they won't disappear. The action name is the name of the animation in the nif file if it has one, otherwise it's usually the name of the thing animated.
 
 * Animated clutter often has the animation on a node which is the parent of the TriShape mesh. Sometimes it's the parent of several meshes. These will be empties in your import, the animation will be attached to them, and they'll move all their children together.
 
-### Animation files
+**Under the hood**
 
-* Animation files need an armature for import. Import the skeleton first, typically with "Create Bones" off and "Use Blender Orientation" and "Rename Bones" on. Import any body parts you like. Then, with the skeleton selected, import the animation. Any bones that are affected by the animation but not in your armature will be ignored, so check the console. The animation will be fine but if you export it those bones will be missing and that may be a problem.
+* An element (object or material node tree) to be animated with a named animation must have the "pynActionSlots" property set to a value like "Open|Object003||Close|Object003". This indicates when the "Open" Action is applied to it, it should get Action Slot "Object003". That's because one Action can have an Action Slot which makes a gear turn and another which makes a door slide, and the Action Slots can be applied to anything. Object003 has to get (say) the turning Action Slot, not the sliding Action Slot. This is handled for you on import. If you're building animations from scratch, you have to know about it.
+
+* If you want an Action to be exported as a Controller Sequence handled by a Controller Manager, it must have the custom property "pynController" set to "NiControllerSequence". This is necessary so that we don't export Controller Managers when they aren't necessary.
+
+## Animation files
+
+* Character animation files (HKX or KF files) need an armature for import. Import the nif skeleton first, typically with "Create Bones" off and "Rename Bones" on. Import any body parts you like. Then, with the skeleton selected, import the animation. Any bones that are affected by the animation but not in your armature will be ignored, so check the console. Such animations will be fine, but on export those bones will be missing and that may be a problem.
 
 * Animation files also need an HKX skeleton for import, because the animation file itself has no skeleton information. Provide the skeleton.hkx file for people, or the equivalent for other types of actors. (In the future we may obviate this step.)
 
-* You can, for example, import a body, select the armature, and import an animation. The body will be animated with the armature. Or you can import a skeleton, import a body with the armature selected, then import an animation. You'll get the same result but with a full skeleton.
+* You can, for example, import a body, select the armature, and import an animation. The body will be animated with the armature. Or you can import a skeleton, import a body with the armature selected, then import an animation. You'll get the same result but with a full skeleton. There may be magic nodes or camera nodes associated with the animation which the body doesn't have, so the first option is generally better.
 
-* Animations may have text annotations at specific time signatures, which are used for things like synchronizing a footstep with the foot visibly landing on the ground. Text annotations appear as markers. Markers are associated with the Scene, not with the Action, so you'll need different scenes or just different files to handle animations with different annotations.
+* Animations may have text annotations at specific time signatures, which are used for things like synchronizing a footstep with the foot visibly landing on the ground. Text annotations appear as markers. Markers are associated with the with the Action. You may need to make them visible with View -> Show Markers in one on the animation panes.
 
-### General
+## General
 
 * Blender's FPS setting controls how many frames you get in the resulting animation. If the animation runs 10 seconds and you have the default 24 FPS, you'll get 240 frames. I recommend increasing the FPS to 60 or so for smoother animations. Do this before importing.
 
 # Export
 
-* For animations, select the animated armature and export. You may need to provide a skeleton.hkx file, but if you imported to this armature the skeleton file you used will be remembered.
+* On export, ALL named animations in the file will be exported, whether active or not, if they affect any object being exported.
 
-* For animated nifs, not all animations that import export correctly. You may need to patch up the nif in NifSkope.
+* Animated meshes are exported at the position and with the values of the first frame of the currently active animation. If you don't want that, remove it before export.
+
+* For character animations, select the animated armature and export. You may need to provide a skeleton.hkx file, but if you imported to this armature the skeleton file you used will be remembered.
 
 * The animation will be exported at 30 fps by default. You can change the number if you like. You can probably blow up the system that way.
 
