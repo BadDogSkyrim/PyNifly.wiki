@@ -51,6 +51,9 @@ The Collision Object is _not_ a child of the root node. Often the collision obje
 * You don't need to create these directly. They are created on export of a bhkListShape to position the children.
 
 ## bhkCOFlags
+
+Set with custom property pynCollisionFlags
+
     ACTIVE = 1
     NOTIFY = 1 << 2
     SET_LOCAL = 1 << 3
@@ -62,6 +65,17 @@ The Collision Object is _not_ a child of the root node. Often the collision obje
     DISMEMBERED_LIMB = 1 << 11
 
 ## bhkRigidBodyProps
+
+The following properties are set from Blender physics properties:
+
+* bhkRadius: Set from the dimensions of the collision mesh
+* linearDamping: Set using the Physics panel on the collision object, Damping -> Damping Translation
+* angularDamping: Set using the Physics panel on the collision object, Damping -> Rotation
+* friction: Set using the Physics panel on the collision object, Surface Response -> Friction
+* mass: Set using the Physics panel on the collision object, Settings -> Mass
+
+Properties:
+
     collisionFilter_layer: SkyrimCollisionLayer
     collisionFilter_flags
     collisionFilter_group
