@@ -31,27 +31,33 @@ If it's not working, first thing to do is check the console log (Windows -> Togg
 
 Options:
 
-* **Create bones**--Bones will be added as needed to connect new bones all the way up to the root. Turn this off on the import screen if you're not dealing with a human skeleton.
+* **Create bones**--Bones will be added as needed to connect skeleton bones all the way up to the root. Assumes a humanoid mesh. Turn this off on the import screen or provide a reference skeleton if you're not dealing with a human skeleton.
+* **Rename bones** and **Rename bones as per NifTools**--Renames bones and their vertex groups to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name. The second option uses NifTools' naming scheme. Renaming the bones does not mess up animation import/export, as long as you're consistent.
+* **Pretty bone orientation**--Rotate the bones in a skeleton to align with limbs. Makes it more obvious what you're looking at. The bone orientation used in the nif is at 90 dg to the limbs. May mess up animation import/export so turn it off if you have trouble with that.
 * **User Blender orientation**--Scale the nif down by 10 and rotate 180 to suit Blender's defaults.
-* **Rename bones** and **Rename bones as per NifTools**--Renames bones and their vertex groups to conform to Blender's convention for left/right symmetry. Turn this off on the import screen if you need the original names, e.g. if you're working with animations that expect the original name. The second option uses NifTools' naming scheme. (Note these skeletons are not compatible with animation export. Re-parent to NifTools' skeleton before exporting an animation.) If you're using pyNifly's animation support, you can use this option and the animation will work anyway.
+* **Import animations**--Import any embedded animations in the nif file.
+* **Import collisions**--Import collision objects in the nif file, if possible. MOPP and FO4 collisions are not supported.
+* **Import tri files**--If there are any tri files associated with the nif, import them. Tri files are <nifname>.tri, <nifname>chargen.tri, or a BodySlide morph file referenced within the nif.
 * **Import as shape keys**--By default, if an object is selected and the object being imported has the same number of vertices, the new object will be imported as a shape key. If you don't want this behavior turn this option off or just deselect everything before import.
 * **Apply skin to mesh**--If the mesh is skinned, imports it skinned to a Blender armature. If you just want the mesh, turn this off.
 * **Create armature from pose position**--Create the Blender armature to match the bone pose position in the nif--what you see if you use the "Show Nodes" setting in NifSkope. Turn this OFF if your nif is posed, or if the bone NiNodes are in a hierarchy.
+* **Import mesh only**--Import only meshes from the nif, no collisions, animations, bones, or other extras.
+* **Smart editor markers**--Use editor markers to represent connect points in the Blender model. See [the page on connect points](https://github.com/BadDogSkyrim/PyNifly/wiki/FO4-Connect-Points) for more.
 * **Reference skeleton**--For use with female and non-human bodies. Enter the filepath of the relevant skeleton here and it will be used to connect up the imported bones and extend them as needed. By default, the human male skeleton is used.
 
 ### A note on positioning, scale, and transforms
 
 Mostly, you don't have to care. The mesh you design in Blender will show up where you put it. If you skin it to an armature, it will show up relative to the armature where you see it in the view.
 
-**Body part meshes** are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
+**_Body part meshes_** are often positioned at the origin in both FO4 and Skyrim. FO4 uses half-precision floating point numbers, and positioning the head where it belongs would make the vertex positions big enough to introduce errors. Putting the head at the origin prevents that. In Skyrim, putting head parts at the origin makes them show up conveniently in CK. 
 
 These parts will be positioned at the origin in Blender but the object will be given an offset to put them where you expect. You can see this in the Object Properties panel. The vertices are actually down around the origin, which you can see by looking at the vertex data, local view. Work with them this way and when you export, they'll be skinned and positioned correctly for the game.
 
 This positioning is done with the object transform in Blender, visible on the *Object Properties* panel. 
 
-**Some non-human skeletons have human bones** at positions that don't match the human position, e.g. Skyrim's draugr and FO4's supermutants. Import these with a reference skeleton, or import the skeleton first and import the nif with it selected, or turn the "Create Bones" option _off_. 
+**_Some non-human skeletons have human bones_** at positions that don't match the human position, e.g. Skyrim's draugr and FO4's supermutants. Import these with a reference skeleton, or import the skeleton first and import the nif with it selected, or turn the "Create Bones" option _off_. 
 
-**Some nifs have bones in the wrong position**, e.g. the facegen nifs for FO4. In NifSkope they show up on their side with parts of the neck pulled out of position. Import these by selecting a good armature and then importing the nif. Get the good armature from the skeleton file or from any nif with the bones in the correct position.
+**_Some nifs have bones in the wrong position_**, e.g. the facegen nifs for FO4. In NifSkope they show up on their side with parts of the neck pulled out of position. Import these by selecting a good armature and then importing the nif. Get the good armature from the skeleton file or from any nif with the bones in the correct position.
 
 [More details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Transforms-and-Positioning-the-Mesh).
 
