@@ -2,9 +2,13 @@ PyNifly will import and export shaders. On import, we do our best to duplicate t
 
 **Texture files**: Blender has limited support for DDS files. So when setting up shader nodes on import, it will look for PNG files to use by preference. The filepath in the nif is relative--in the game it's relative to the "textures" folder in the game directory. The importer searches for textures as follows:
 
-* First, it looks for a PNG file in Blender's own textures directory, which you can set up through Preferences > File Paths > Data > Textures. This should point to a folder that has a "textures" folder in it, and that is the base for the relative filepath in the nif. If there's a PNG, that's imported; if only a DDS, that is used. This is useful if you're working with nifs that are not in the game's directories, e.g. a Bodyslide nif.
+* First, it looks in the nif's own file tree. If the nif is under a "meshes" directory, it will look for a "textures" directory at that same level and use that as the base for the relative path. Again, PNGs are chosen in preference to DDS files. This is useful if you're just working on nifs in the game directory.
 
-* Second, it looks in the nif's own file tree. If the nif is under a "meshes" directory, it will look for a "textures" directory at that same level and use that as the base for the relative path. Again, PNGs are chosen in preference to DDS files. This is useful if you're just working on nifs in the game directory.
+* Second, it looks for a PNG file in Blender's own textures directory, which you can set up through Preferences > File Paths > Data > Textures. This should point to a folder that has a "textures" folder in it, and that is the base for the relative filepath in the nif. If there's a PNG, that's imported; if only a DDS, that is used. This is useful if you're working with nifs that are not in the game's directories, e.g. a Bodyslide nif.
+
+* Third, it looks in each of the texture paths specified in PyNifly's preferences (Edit -> Addons -> PyNifly) in turn, following the above rules.
+
+* Finally, it looks in the game folder if it can find it.
 
 **Materials files**: Fallout4 keeps most shader properties in a separate materials file, under the top-level "Materials" folder. On import, pyNifly reads this file and uses its settings to override settings from the nif. The file must be in the same file tree as the nif--so the importer climbs the nif path to the "Meshes" folder, finds a sibling "Materials" folder, and uses that as the base for the materials file path.
 
