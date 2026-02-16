@@ -17,3 +17,9 @@ So you can work with a weapon system by importing the parent, selecting a connec
 If working from scratch, position and orient the parent connect point as you like, duplicate it, and rename the copy to be the child connect point. Create the custom properties to define the name. Optionally change the "empty" shape to be a sphere so you can distinguish it from the parent connect point at the same place. Now make it the parent of all the meshes for the part. Export as usual.
 
 To export a part, select the child connect point and all its children. To export the base, select everything that came in the base nif, including the parent connect points.
+
+## Editor Markers and Workshop Items
+
+Workshop items have connect points as above, but also have optional Editor Markers--hemispheres with the flat side oriented outwards, towards the part that will connect. This gives the connect point a convenient visual representation when designing connecting parts.
+
+Importing with the "Smart editor markers" option will use these editor markers to represent the connect point, rather than using empties. To manipulate the connect points just move the markers where you want them and on export both editor markers and connect points will be created.
