@@ -1,7 +1,7 @@
 FO4 collisions are compiled into binary data attached to a bhkPhysicsObject block. Each bhkPhysicsObject block can contain multiple collision shapes:
 
 * A **compressed mesh shape** which uses a MOPP-type representation of an arbitrary mesh. 
-* Any number of **polytrope **shapes, which are convex hulls with a collision radius. The collision radius defines how close you have to be to the hull for it to count as a collision. They have the effect of giving edges and corners a slight bevel, which makes collisions more predictable. 
+* Any number of **polytrope** shapes, which are convex hulls with a collision radius. The collision radius defines how close you have to be to the hull for it to count as a collision. They have the effect of giving edges and corners a slight bevel, which makes collisions more predictable. 
 * If there's more than one polytrope, they're collected in a **compound object** that acts as their parent.
 
 Additional collision properties may be encoded as well, but if so we aren't handling them yet.
