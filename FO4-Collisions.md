@@ -1,6 +1,7 @@
 FO4 collisions are compiled into binary data attached to a bhkPhysicsObject block. Each bhkPhysicsObject block can contain multiple collision shapes:
 
-* A **compressed mesh shape** which uses a MOPP-type representation of an arbitrary mesh. 
+* A **compressed mesh shape** which uses a MOPP-type representation of an arbitrary mesh. The mesh is broken into chunks of no more than 255 verts and 255 faces. There is no hierarchical, binary-search style structure such as MOPP has.
+* Or, a **sphere shape** for balls and other spheres.
 * Any number of **polytrope** shapes, which are convex hulls with a collision radius. The collision radius defines how close you have to be to the hull for it to count as a collision. They have the effect of giving edges and corners a slight bevel, which makes collisions more predictable. 
 * If there's more than one polytrope, they're collected in a **compound object** that acts as their parent.
 
@@ -35,7 +36,7 @@ Expect the export mechanism to be somewhat fragile and unforgiving.
 * All collision shapes need the property pynRigidBody = bhkPhysicsSystem
 * Compressed mesh shapes 
   - Can be any arbitrary shape BUT remember that collisions are supposed to be simplified. Keep the vert count small. 
-  - As of V25.2, there's no real analysis of the compressed shape--the whole thing gets put into a single chunk. There's a hard limit of 255 verts and 255 faces and collision detection will not be as efficient as it should be. 
+  - As of V25.2, there's no real analysis of the compressed shape--the whole thing gets put into a single chunk. There's a hard limit of 255 verts and 255 faces and collision detection will not be as efficient as it should be. Post-V25.2, your collision can be as big as you like, and it will be split up reasonably. You still don't want to go wild.
   - In Skyrim, MOPP collisions are limited to statics--non-moving, non-deforming, not animated. Likely there's a similar limitation for FO4 compressed mesh shapes.
 * Polytrope shapes 
   - Do not need the modifiers--those are ignored on export. 
