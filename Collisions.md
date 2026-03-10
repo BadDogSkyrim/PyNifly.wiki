@@ -50,6 +50,10 @@ The Collision Object is _not_ a child of the root node. Often the collision obje
 ### bhkConvexTransformShape
 * You don't need to create these directly. They are created on export of a bhkListShape to position the children.
 
+### MOPP Collisions
+
+We import the compressed shape associated with a MOPP collision, but do not currently handle export.
+
 ## bhkCOFlags
 
 Set with custom property pynCollisionFlags
