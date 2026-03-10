@@ -15,7 +15,7 @@ The collision object represents the collision. It has a target, which the thing 
 
 The collision body is a single node that mostly holds a mess of properties to define the collision behavior. It is the parent of a single Collision Shape object.
 
-The collision shape can be one of a number of types--see below for supported collisions. Collision shapes have a "material", which is the material it mimics, and a "radius", which provides an extra margin around the collision object. So the actual collision is bigger than what you see by the radius amount.
+The collision shape can be one of a number of types--see below for supported collisions. Collision shapes have a "material", which is the material it mimics, and a "radius", which provides an extra margin around the collision object. So the actual collision is bigger than what you see by the radius amount. The importer adds modifiers so you can see the effect of the collision radius on the collision. Skyrim collisions tend to use a very small radius--FO4's collision radius is generally larger.
 
 Collision measurements are in Havoc units, which are meters. Skyrim units are 1/64 of a yard. So the havoc units will be much smaller than you expect. The collision shape does the translation so it reflects the actual collision, but any properties such as the radius are not converted.
 
