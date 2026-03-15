@@ -1,5 +1,3 @@
-# PyNifly Animation Guide
-
 PyNifly can import and export HKX animation files for Skyrim LE, Skyrim SE, and Fallout 4. This is done natively in Python -- no external tools like hkxcmd are required.
 
 ## Supported Formats
