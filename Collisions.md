@@ -52,7 +52,7 @@ The Collision Object is _not_ a child of the root node. Often the collision obje
 
 ### MOPP Collisions
 
-We import the compressed shape associated with a MOPP collision, but do not currently handle export.
+On import, bhkMoppBvTreeShape blocks are unpacked into Blender mesh objects with rigid body physics. On export, these are repacked as bhkMoppBvTreeShape wrapping a bhkCompressedMeshShape (SE) or bhkPackedNiTriStripsShape (LE), with auto-generated MOPP BVH bytecode.
 
 ## bhkCOFlags
 
