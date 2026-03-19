@@ -1,9 +1,5 @@
 Much of this info comes from https://wiki.beyondskyrim.org/wiki/Arcane_University:Mesh_Collisions; more of it came from Candoran2.
 
-Note the latest NifSkope will do some collision handling for you, for Skyrim and FO4 both. See here: https://github.com/eckserah/nifskope_updated/releases and the video here: https://www.youtube.com/watch?v=ISRcNifg_R8
-
-pyNifly supports creating an object and exporting it to the nif as the video shows, so you can export it directly from Blender rather than creating it with NifSkope.
-
 # Skyrim
 
 Skyrim collisions are structured as a:
