@@ -2,15 +2,15 @@ FO4 uses a method of segmenting nifs entirely different from Skyrim:
 
 ## Segments and subsegments
 
-* Body nifs may be split into segments, which are split into subsegments. Segments generally correspond to a body part, such as an entire arm and they always follow the same pattern across all bodyparts and races: null, head, right arm, torso, left arm, right leg, left leg (arthropods add back right leg, back left leg). The null segment is always empty. Empty trailing segments may be omitted. Other segments may be empty but must be present to hold their place in the sequence.
+* Body nifs may be split into **segments**, which are split into subsegments. Segments generally correspond to a body part, such as an entire arm and they always follow the same pattern across all bodyparts and races: null, head, right arm, torso, left arm, right leg, left leg (arthropods add back right leg, back left leg). The null segment is always empty. Empty trailing segments may be omitted. Other segments may be empty but must be present to hold their place in the sequence.
 
-* Subsegments break a limb into bits. They are defined from the torso out. The usual pattern is that a joint gets a subsegment, the long bone gets the next, then next joint gets the next, and so on to the end of the limb. If a segment has subsegments it does not have vertices associated with it--it's just there to group subsegments. Subsegments always have vertices associated with them. 
+* **Subsegments** break a limb into bits. They are defined from the torso out. The usual pattern is that a joint gets a subsegment, the long bone gets the next, then next joint gets the next, and so on to the end of the limb. If a segment has subsegments it does not have vertices associated with it--it's just there to group subsegments. Subsegments always have vertices associated with them. 
 
-* Subsegments may have cut points associated with them. These divide the long bones for dismemberment. (Presumably the engine chooses a cut point at random to dismember the part at so it's not always the same, but that's a guess.) Cut points are defined as distances along the long bone (so generally the subsections corresponding to joints don't have them.)
+* Subsegments may have **cut points** associated with them. These divide the long bones for dismemberment. (Presumably the engine chooses a cut point at random to dismember the part at so it's not always the same, but that's a guess.) Cut points are defined as distances along the long bone (so generally the subsections corresponding to joints don't have them.)
 
 * Subsegments have a user index and a bone ID (also referred to as a "material" in OS/nifly, but it's called "Bone ID" in nifskope):
 
-    * The index is a small integer. It is unique and increases monotonically across subsegments under a segment. Subsegments are ordered from closest to the body out to the tip of the limb. For dismembering it's just an index, but it may also be used like a Skyrim body part: correlated with a flag set in an armor addon to decide whether to show that part, and so that different armor can hide sections of another armor.
+    * The subsegment index is a small integer. It is unique and increases monotonically across subsegments under a segment. Subsegments are ordered from closest to the body out to the tip of the limb. For dismembering it's just an index, but it may also be used like a Skyrim body part: correlated with a flag set in an armor addon to decide whether to show that part, and so that different armor can hide sections of another armor.
 
     * The Bone ID is a magic number that goes with the subsegment. It has been claimed to be a hash of bone names, but I can't reproduce that. It may repeat across a run of subsegments under the same segment, e.g. more than one subsegment associated with a bone. -1 is used as a null value.
 
