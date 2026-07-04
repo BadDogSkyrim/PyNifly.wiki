@@ -2,34 +2,38 @@ FO4 uses a method of segmenting nifs entirely different from Skyrim:
 
 ## Segments and subsegments
 
-* There are segments and subsegments. Segments generally correspond to a body part, such as an entire arm. Subsegments break a body part into bits. Subsegments are grouped under a parent segment. If a segment has subsegments it does not have vertices associated with it--it's just there to group subsegments. Subsegments always have vertices associated with them. 
+* Body nifs may be split into segments, which are split into subsegments. Segments generally correspond to a body part, such as an entire arm and they always follow the same pattern across all bodyparts and races: null, head, right arm, torso, left arm, right leg, left leg (arthropods add back right leg, back left leg). The null segment is always empty. Empty trailing segments may be omitted. Other segments may be empty but must be present to hold their place in the sequence.
+
+* Subsegments break a limb into bits. They are defined from the torso out. The usual pattern is that a joint gets a subsegment, the long bone gets the next, then next joint gets the next, and so on to the end of the limb. If a segment has subsegments it does not have vertices associated with it--it's just there to group subsegments. Subsegments always have vertices associated with them. 
+
+* Subsegments may have cut points associated with them. These divide the long bones for dismemberment. (Presumably the engine chooses a cut point at random to dismember the part at so it's not always the same, but that's a guess.) Cut points are defined as distances along the long bone (so generally the subsections corresponding to joints don't have them.)
 
 * Subsegments have a user index and a bone ID (also referred to as a "material" in OS/nifly, but it's called "Bone ID" in nifskope):
 
-    * The index is a small integer. It is unique and increases monotonically across subsegments under a segment. Subsegments are ordered from closest to the body out to the tip of the limb. For dismembering it's just an index, but it may also be used like a Skyrim body part: correlated with a flag set in an armor addon to decide whether to show that part, and so that different armor can knock out sections of another armor.
+    * The index is a small integer. It is unique and increases monotonically across subsegments under a segment. Subsegments are ordered from closest to the body out to the tip of the limb. For dismembering it's just an index, but it may also be used like a Skyrim body part: correlated with a flag set in an armor addon to decide whether to show that part, and so that different armor can hide sections of another armor.
 
     * The Bone ID is a magic number that goes with the subsegment. It has been claimed to be a hash of bone names, but I can't reproduce that. It may repeat across a run of subsegments under the same segment, e.g. more than one subsegment associated with a bone. -1 is used as a null value.
 
-* The first segment is always empty. The rest (for humanoids) represent head, left arm, torso, left leg, right leg. Empty trailing segments may be omitted. Other empty segments must be present to hold the place.
-
-* Empty placeholder segments are important--they are holding space for body parts that this nif does not have. So make sure you create them in Blender with names that will result in exporting in the right order.
+* When creating a body, remember empty placeholder segments are important--they are holding space for body parts that this nif does not have. So make sure you create them in Blender with names that will result in exporting in the right order. 
 Order matters for subsegments too. That order is always the same as the user index order.
 
 * Bone ID may be duplicated across different types of creature--e.g. Supermutant and Human arms use the same bone IDs, but their hands do not.
 
 ## Cut points
 
-Dismemberment doesn't generally happen by hiding whole subsegments. It generally happens by disconnecting the limb at cut points.
+Dismemberment doesn't happen by hiding whole subsegments. It seems to happen by hiding parts of a limb past a cut point and then applying a meat cap at that point.
 
-* There's an additional set of blocks that describe per-segment data--one for each segment *and* subsegment, in order. Per-segment data includes the Bone ID/material and cut points.
-* Cut points are generally defined along a long bone. They are equally spaced along the length of the bone, leaving the ends free. Some meshes skip some cut points based on details of the mesh--e.g., army fatigues skip the calf cut point that would land right at the top of the boot. Apparently the modeler decided trying to apply meat caps there would look bad.
-* No idea why there need to be multiple cut points per bone, unless it's just to provide more variety when massacring people.
-* Cut points are visualized in Blender with disks cutting across the limb. Move the disks, move the cut point. They are organized under a collection so they can be hidden all together. This visualization is only available if the mesh's SSF file can be found.
+* There's an additional set of "segment data" blocks that describe per-segment data--one for each segment *and* subsegment, in order. Per-segment data includes the Bone ID/material and cut points.
+
+* Cut points are equally spaced along the length of a long bone, leaving the ends free. Some meshes skip some cut points based on details of the mesh--e.g., army fatigues skip the calf cut point that would land right at the top of the boot. Apparently the modeler decided trying to apply meat caps there would look bad.
+
+* PyNifly visualizes cut points in Blender with disks cutting across the limb. Move the disks, move the cut point. They are organized under a collection so they can be hidden all together. This visualization is only available if the mesh's SSF file can be found.
+
 * On export, cut points are located by finding the collection with the name "<mesh_name>_Cutpoints", where "<mesh_name>" is the name of the Blender object. You can also select them explicitly.
 
 ## SSF files
 
-Dismemberment works via an external SSF file which matches Bone ID to actual bone in the armature. The cut point data only has the Bone ID, not the bone name. The SSF file also has data about how to hide dismembered parts (we think). 
+Dismemberment requires an external SSF file which matches Bone ID to actual bone in the armature. The cut point data only has the Bone ID, not the bone name. The SSF file also has data about how to hide dismembered parts (we think). 
 
 On import, the SSF file will be read if possible, using the same mechanism as used for textures and materials files. (Look in the nif's directory tree if it's under a "meshes" directory; look in the addon's resource file list if not.) The Bone ID-to-bone data is used to generate the cut points. The filepath is stored in a "FO4_SEGMENT_FILE" Custom Property on the Blender object whether the file is found or not.
 
