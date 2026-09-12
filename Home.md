@@ -1,3 +1,5 @@
+Starfield changes the way a lot of basic things work. [Notes here](https://github.com/BadDogSkyrim/PyNifly/wiki/Starfield-Notes).
+
 # Installation
 
 The latest version of the addon is available under "releases"--find and download "io_scene_nifly.zip". Install like any other Blender addon. Works with V3 and V4 of Blender, but I only do complete testing on V4, so beware.
