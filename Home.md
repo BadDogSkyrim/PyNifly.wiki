@@ -12,11 +12,11 @@ You may need to close Blender *again* and re-open before the new version takes. 
 
 # Usage
 
-The design philosophy is that everything should just work, with no extra steps. Reasonable defaults are applied if needed. A round trip (import nif -> export nif) should work and result in the same nif you started with. So I've tried to limit switches and options. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
+The design philosophy is that everything should just work, with no extra steps. Reasonable defaults are applied if needed. A round trip (import nif -> export nif) should work and result in the same nif you started with. If you're not sure how things should work, import an interesting nif and see what you got--all the settings you might use as a modder are used by the importer.
 
-If it's not working, first thing to do is check the console log (Windows -> Toggle System Console). If something broke along the way it will be reported there.
+_**If it's not working**_, first thing to do is check the console log (Windows -> Toggle System Console). If something broke along the way it will be reported there.
 
-Starfield has changed a lot of the basic mechanisms. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Starfield-Notes).
+_**Starfield**_ has changed a lot of the basic mechanisms. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Starfield-Notes).
 
 ## Importing models
 
