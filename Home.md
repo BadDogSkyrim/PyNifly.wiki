@@ -1,4 +1,4 @@
-Starfield changes the way a lot of basic things work. [Notes here](https://github.com/BadDogSkyrim/PyNifly/wiki/Starfield-Notes).
+_**Use the "Pages" pulldown on the right to explore the wiki - not everything is hyperlinked.**_
 
 # Installation
 
