@@ -2,7 +2,7 @@ Starfield changes the way a lot of basic things work. [Notes here](https://githu
 
 # Installation
 
-The latest version of the addon is available under "releases"--find and download "io_scene_nifly.zip". Install like any other Blender addon. Works with V3 and V4 of Blender, but I only do complete testing on V4, so beware.
+The latest version of the addon is available under "releases"--find and download "io_scene_nifly.zip". Install like any other Blender addon. Works with V4 and V5 of Blender, but I only do complete testing on the latest official Blender version, so beware. It's a project goal to support the latest version of Blender, but the Blender folks believe that backwards compatibility is something that happens to other people. I'll support older major versions as I can, but you'll be happier if you keep up.
 
 ## Upgrading
 
