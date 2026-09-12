@@ -6,7 +6,7 @@ As of 2026-09-11 Starfield I/O supports:
   * External meshes may be given a filepath or a default may be used. 
     `Properties -> Object -> Pynifly Block -> Starfield Geometry -> mesh_path`
   * Morphs may be imported and exported. Starfield morphs have the name "morph.dat" and are in either a "performance" (expressions) or "chargen" (face shape) directory. Morphs may be exported with the mesh. The path must be set in the shape properties. `Properties -> Object -> PyNifly Block -> Starfield Morphs -> chargen_path` and `performance_path`
-  * We do not currently support LOD levels (just 0).
+  * We do not currently support LOD levels (just 0), collisions, physics, controllers, or constraints.
 * Basic import/export of **materials files**.
   * Starfield materials files have multiple layers with blend modes to combine them. See the [Bethesda Library](https://github.com/BadDogSkyrim/BethesdaLibrary/blob/main/docs/game-specific/starfield/materials.md) for details.
   * On import each layer is represented as image nodes feeding a "SF Layer n" group node. Layers are combined with "SF Blend Skin" group nodes. The Blender representation is as close as we can get it to the in-game look.
