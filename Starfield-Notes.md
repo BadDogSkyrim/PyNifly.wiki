@@ -2,7 +2,7 @@
 
 As of 2026-09-11 Starfield I/O supports:
 
-* Basic import/export of **bodypart nifs** with meshes embedded or external. Other types of nifs may work but have received no testing.
+* Basic import/export of **bodypart nifs** with meshes embedded or external. Other types of nifs may work but have NOT been tested.
   * External meshes may be given a filepath or a default may be used. 
     `Properties -> Object -> Pynifly Block -> Starfield Geometry -> mesh_path`
   * Morphs may be imported and exported. Starfield morphs have the name "morph.dat" and are in either a "performance" (expressions) or "chargen" (face shape) directory. Morphs may be exported with the mesh. The path must be set in the shape properties. `Properties -> Object -> PyNifly Block -> Starfield Morphs -> chargen_path` and `performance_path`
