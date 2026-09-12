@@ -16,6 +16,8 @@ The design philosophy is that everything should just work, with no extra steps. 
 
 If it's not working, first thing to do is check the console log (Windows -> Toggle System Console). If something broke along the way it will be reported there.
 
+Starfield has changed a lot of the basic mechanisms. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/Starfield-Notes).
+
 ## Importing models
 
 * Use the "Nif file with Nifly" option on the import menu. 
