@@ -15,4 +15,8 @@ As of 2026-09-11 Starfield I/O supports:
   * We can optionally generate a materials file on export (the default is OFF). We look for the same structure as we create on import--if not found we show a warning. 
 
 _**WARNING**_: Unlike earlier games, the location of the ancillary files (mesh, materials, morphs) is NOT associated with the location of the nif. You MUST set them where you want them using the above properties. If creating a new model from an existing nif, you MUST change these paths or you'll overwrite the original.
-* 
+
+
+**The skeleton file**
+
+Prior games kept their skeleton.nif files in game units. Starfield does *not* - it keeps the skeleton file in havok units. If you import it into Blender you'll get a stupid small skeleton. If you want the complete skeleton in Blender, import from PyNifly's reference skeleton at `io_scene_nifly\skeletons\SF\skeleton.nif` (or scale up by 70).
