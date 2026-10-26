@@ -2,7 +2,9 @@
 
 Starfield support as of 2026-10-26
 
-_**WARNING**_: Unlike earlier games, the location of the ancillary files (mesh, materials, morphs) is NOT associated with the location of the nif. You MUST set them where you want them using the above properties. If creating a new model from an existing nif, you MUST change these paths or you'll overwrite the original.
+_**WARNING**_: Unlike earlier games, the location of the ancillary files (mesh, materials, morphs) is NOT associated with the location of the nif. You MUST set them where you want them using properties associated with the Blender objects. If creating a new model from an existing nif, you MUST change these paths or you'll overwrite the original.
+
+When creating a new Starfield object from scratch, you won't have these properties. Export to a throwaway location (make sure you set the game to `Starfield`) and they'll be created for you.
 
 ## Nifs and Meshes
 
