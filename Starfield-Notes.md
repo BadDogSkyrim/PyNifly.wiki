@@ -6,7 +6,7 @@ _**WARNING**_: Unlike earlier games, the location of the ancillary files (mesh, 
 
 ## Nifs and Meshes
 
-* Basic import/export of **bodypart nifs** works. Other types of nifs may work but have NOT been tested. 
+* Basic import/export of **bodypart nifs** and clothing works. Other types of nifs may work but have NOT been tested. 
 
 * In Starfield, the mesh data may be held internal to the nif (as with past games) or externally in a .mesh file. We support both, though external meshes have gotten the most testing. There are reports that head parts *must* have external meshes to show in game.
 
@@ -15,7 +15,9 @@ _**WARNING**_: Unlike earlier games, the location of the ancillary files (mesh, 
 
 * Morphs may be imported and exported. Starfield morphs have the fixed name "morph.dat" and are in either a "performance" (expressions) or "chargen" (face shape) directory. Morphs may be exported with the mesh. The path must be set in the shape properties. `Properties -> Object -> PyNifly Block -> Starfield Morphs -> chargen_path` and `performance_path`
 
-* We do not currently support LOD levels (just 0), collisions, physics, controllers, or constraints.
+* LOD levels are supported. [Details here](https://github.com/BadDogSkyrim/PyNifly/wiki/LOD-Handling).
+
+* Cloth data is supported. [Details here](https://github.com/BadDogSkyrim/PyNifly/blob/main/docs/Starfield_Cloth.md).
 
 ## Material files
 
